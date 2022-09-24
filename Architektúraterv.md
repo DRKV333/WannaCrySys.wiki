@@ -18,3 +18,5 @@ Az online áruházat a felhasználók egy Flutter alapú mobil kliens segítség
 * CAFF fájlhoz megjegyzés fűzése
 * Megjegyzés törlése
 * Megjegyzés módosítása
+
+![usecases](https://user-images.githubusercontent.com/30904009/192114731-7845dd7a-67f5-40a5-b2eb-e1c1336e54fe.png)
