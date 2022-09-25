@@ -20,3 +20,38 @@ Az online áruházat a felhasználók egy Flutter alapú mobil kliens segítség
 * Megjegyzés módosítása
 
 ![usecases](https://user-images.githubusercontent.com/30904009/192114731-7845dd7a-67f5-40a5-b2eb-e1c1336e54fe.png)
+
+## Biztonsági követelmények és célok
+
+A funkciók és a követelmények megadása után szükség van még a rendszer és a rendszert körbevevő környezet meghatározására. A funkciók alapján jól látható, hogy a rendszerben több komponens kommunikál egymással valamint a rendszert a rendszer határain kívülről még felhasználók is elérhetik. Mivel a rendszer határain kívülről a felhaszálók elérhetik a belső rendszert ezért ez egy esetleges biztonsági kockázat lehet amivel foglalkozni kell a védelem szempontjából.
+
+A belső rendszer számos funkciót valósít meg melyekhez különböző komponenseket használ a működés során, ilyen például az adatbázis vagy a a CAFF parser komponens. A működés során biztosítani kell, hogy a külső felhasználók ne férjenek hozzá minden komponenshez mivel ez biztonsági kockázatot jelenthet a rendszer számára.
+
+Mivel a backend szolgáltatás a felhasználók a rendszeren kívülről érkező kérések formájában érik el ezért biztosítani kell, hogy ez a kapcsolat kellően biztonságos legyen (HTTPS protokoll), és ne legyen hozzáférhető harmadik fél számára.
+
+A biztonsági követelményeket a CIA + AAA szabvány szerint kerültek specifikálásra, amelyet az alábbi pontok részleteznek:
+
+<strong>Bizalmasság (Confidentiality):</strong>
+ * A rendszerben tárolt felhasználói adatokat úgy kell tárolni, hogy ahhoz csak a felhasználó és adott esetben a rendszer adminisztrátora férhessen csak hozzá.
+ * A felhasználók jelszavait olyan formában tárolja, a rendszer, hogy azt senki ne ismerhesse fel, beleértve a felhasználót és az adminisztrátort is.
+ * A jelszó az adatbázisban hashelt formában tárolódik.
+
+<strong>Integritás (Integrity):</strong>
+ * A szolgáltatás csak a CAFF formátumú fájlokat fogadja el.
+ 
+<strong>Elérhetőség (Availability):</strong>
+ * A szolgáltatás tetszőleges időben elérhető.
+ * A felhasználók a szolgáltatás minden funkcióját bármikor használhatják.
+
+<strong>Autentikáció (Authentication):</strong>
+ * A rendszer használatához a felhasználóknak azonosítaniuk kell magukat.
+ * A rendszerben lévő bármely funkció csak autentikált felhasználók számára elérhető.
+
+<strong>Hozzáférésvédelem (Authorization):</strong>
+ * Az adminisztrátorok módosíthatják más felhasználók adatait.
+ * Csak az adminisztrátori szerepkörrel rendelkező felhasználók módosíthatják, vagy törölhetik más felhasználók adatait.
+ * A felhasználók csak a saját megadott adataikat módosíthatják.
+ * A felhasználók csak a saját adataikat módosíthatják a rendszerben.
+
+<strong>Naplózás (Accounting):</strong>
+ * A rendszernek a felhasználók és az adminisztrátorok minden lépését naplóznia kell a rendszernek, hogy az esetleges visszaélések esetén visszakereshető legyen, hogy melyik felhasználó mit csinált a rendszerben.
