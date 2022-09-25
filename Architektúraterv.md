@@ -29,6 +29,10 @@ A belső rendszer számos funkciót valósít meg melyekhez különböző kompon
 
 Mivel a backend szolgáltatás a felhasználók a rendszeren kívülről érkező kérések formájában érik el ezért biztosítani kell, hogy ez a kapcsolat kellően biztonságos legyen (HTTPS protokoll), és ne legyen hozzáférhető harmadik fél számára.
 
+<i>A rendszer határai és a külső felhasználók:</i>
+
+![system_borders](https://user-images.githubusercontent.com/61682207/192163751-00fff5a2-c6a7-4c4a-9aed-8c6a052ea82f.png)
+
 A biztonsági követelményeket a CIA + AAA szabvány szerint kerültek specifikálásra, amelyet az alábbi pontok részleteznek:
 
 <strong>Bizalmasság (Confidentiality):</strong>
