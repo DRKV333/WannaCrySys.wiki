@@ -19,7 +19,7 @@ Az online áruházat a felhasználók egy Flutter alapú mobil kliens segítség
 * Megjegyzés törlése
 * Megjegyzés módosítása
 
-![usecases](https://user-images.githubusercontent.com/30904009/192114731-7845dd7a-67f5-40a5-b2eb-e1c1336e54fe.png)
+![use-case-diagram](https://user-images.githubusercontent.com/61555703/192637856-4838fb12-b622-4dc0-a768-2567ed4f079f.png)
 
 ## Biztonsági követelmények és célok
 
@@ -41,7 +41,27 @@ A biztonsági követelményeket a CIA + AAA szabvány szerint kerültek specifik
  * A jelszó az adatbázisban hashelt formában tárolódik.
 
 <strong>Integritás (Integrity):</strong>
- * A szolgáltatás csak a CAFF formátumú fájlokat fogadja el.
+ * A felhasználók csak a saját adataikat módosíthatják a rendszerben.
+ * A felhasználók csak az általuk feltöltött CAFF fájlt törölhetik és csak annak módosíthatják a címét.
+ * A felhasználók csak az általuk írt kommenteket módosíthatják, illetve törölhetik.
+ * Az adminisztrátorok módosíthatják más felhasználók adatait.
+ * Az adminisztrátorok módosíthatják a más felhasználók által feltöltött CAFF fájlok címét, illetve törölhetik a fájlt.
+ * Csak az adminisztrátori szerepkörrel rendelkező felhasználók módosíthatják, vagy törölhetik más felhasználók kommentjeit.
+ 
+<strong>Elérhetőség (Availability):</strong>
+ * A szolgáltatás tetszőleges időben elérhető.
+ * A felhasználók a szolgáltatás minden funkcióját bármikor használhatják.
+
+<strong>Autentikáció (Authentication):</strong>
+ * A rendszer használatához a felhasználóknak azonosítaniuk kell magukat.
+ * A rendszerben lévő bármely funkció csak autentikált felhasználók számára elérhető.
+
+<strong>Hozzáférésvédelem (Authorization):</strong>
+ * A felhasználók csak a saját adataikhoz férnek hozzá.
+ * Csak az adminisztrátori szerepkörrel rendelkező felhasználók férhetnek hozzá más felhasználók adataihoz.
+
+<strong>Naplózás (Accounting):</strong>
+ * A rendszernek a felhasználók és az adminisztrátorok minden lépését naplóznia kell a rendszernek, hogy az esetleges visszaélések esetén visszakereshető legyen, hogy melyik felhasználó mit csinált a rendszerben.
  
 <strong>Elérhetőség (Availability):</strong>
  * A szolgáltatás tetszőleges időben elérhető.
