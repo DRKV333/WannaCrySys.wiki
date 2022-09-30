@@ -19,7 +19,17 @@ Az online áruházat a felhasználók egy Flutter alapú mobil kliens segítség
 * Megjegyzés törlése
 * Megjegyzés módosítása
 
-![use-case-diagram](https://user-images.githubusercontent.com/61555703/192637856-4838fb12-b622-4dc0-a768-2567ed4f079f.png)
+A rendszerben két aktor található: a **felhasználó** és az **adminisztrátor**. A felhasználó tud regisztrálni vagy a meglévő fiókjába belépni. Az autentikációt követően lehetősége van a saját profilját módosítani és törölni, CAFF fájlt keresni, fel-, illetve letölteni, saját CAFF fájlt törölni, annak címét módosítani, CAFF fájlokhoz megjegyzést írni, korábban írt megjegyzést módosítani, törölni.
+
+_A felhasználó lehetséges interakcióit bemutató usecase diagram:_
+
+![usecase_user](https://user-images.githubusercontent.com/61555703/193323781-0fb7de40-0c11-467c-8028-a3e1771f7b1f.png)
+
+Az adminisztrátor rendelkezik a felhasználó összes jogosultságával, kivéve a regisztrációt. Ezeken felül képes más felhasználók profilját, megjegyzését, illetve feltöltött CAFF fájlját módosítani, illetve törölni.
+
+_Az adminisztrátor lehetséges interakcióit bemutató usecase diagram:_ 
+
+![usecase_admin](https://user-images.githubusercontent.com/61555703/193323831-4a3d99cf-5fca-433c-8604-da3967ea0109.png)
 
 ## Biztonsági követelmények és célok
 
