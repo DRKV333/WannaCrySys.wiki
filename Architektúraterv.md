@@ -89,3 +89,63 @@ A biztonsági követelményeket a CIA + AAA szabvány szerint kerültek specifik
 
 <strong>Naplózás (Accounting):</strong>
  * A rendszernek a felhasználók és az adminisztrátorok minden lépését naplóznia kell a rendszernek, hogy az esetleges visszaélések esetén visszakereshető legyen, hogy melyik felhasználó mit csinált a rendszerben.
+
+
+ # Threat assessment
+
+ ## **Assetek meghatározása**
+
+ A threat assessment első lépéseként azonosítjuk az elkészülendő rendszerben szereplő asseteket a korábbiakban definiált use-case-ek iteratív elemzésével, a szintén korábbiakban definiált biztonsági követelményeket is szemelőtt tartva.
+
+ ### **Emberi assetek**
+
+Emberi assetnek számítanak a rendszerrrel interakcióiba lépő felhasználók, illetve a kitüntetett szerepkörrel rendelkező adminisztrátor felhasználó is. Továbbá a rendszert üzemeltető dolgozókat, valamint a fizikai assetek tulajdonosait is idesorolhatjuk.
+
+### **Fizikai assetek**
+
+A fizikai assetek közé soroljuk az elkészült alkalmazást futtatásához szükséges fizikai szervereket, az alkalmazás működéséhez szükséges adatokat tároló adatbázist és fizikai tárhelyeket. Ezeken kívül az alkalmazás eléréséhez szükséges hálózati eszközök is ide sorolhatóak.
+
+### **Logikai assetek**
+
+A rendszert alkotó belső (nem fizikai) komponenseket logikai assetként kezeljük, általánosan ezek azok a szoftverkomponensek, melyek a korábban ismertetett funkciókat megvalósítják. Ilyen komponens például a mobilalkalmazás, amin keresztül a felhasználók használhatják a rendszert, másképpen fogalmazva ez az a komponens, amin keresztül a külvilágból a rendszer elérhető. Hasonlóképp logikai assetnek számít a kliensalkalmazás kéréseit kezelő webszerver, valamint a CAFF formátumú fájlokat menedzselő komponens, ami CAFF parser segítségével dolgozza fel a feltöltött fájlok tartalmát. Továbbá, ebbe a kategóriába tartozik az authentikációt és authorizációt megvalósító komponensünk és az adatok kezeléséért felelős assetünk is, amely közvetlen az adatbázissal kommunikál.
+
+ ## **Támadó modellek meghatározása**
+
+ A threat assessment második lépéseként azonosítjuk az elkészülendő rendszer komponenseinek, a rendszert alkotó assetek potenciális gyengeségeit és a lehetséges veszélyforrásokat. Utóbbi rendszerezéséhez a Microsoft STRIDE keretrendszert használjuk, melynek elemeit vesszük sorra az alábbiakban. Egyes elemekhez példaként támadási szcenáriókat (abuse case-ek) is felsorolunk.
+
+### **Spoofing (Megszemélyesítés)**
+
+Az ezzel kapcsolatos veszély elsősorban az, hogy egy külső szereplő, másnéven támadó, egy hiteles felhasználónak adja ki magát, az ő fiókját használva műveleteket végez a rendszerben. Ilyen támadási szcenáriók (abuse case) lehetnek például:
+
+* CAFF fájlok letöltése
+* CAFF Fájlok törlése
+* Felhasználók adatainak megváltoztatása
+* Más nevében hozzászólások írása
+* Hozzászólások eltávolítása
+* Felhasználói fiókok törlése
+
+Ide sorolható az az eset is, hogy egy adott támadó nem egy adott felhasználót személyesít meg, hanem egy adott komponensét a rendszernek, a tervezéskor erre is gondolni kell.
+
+### **Tampering (Hamisítás)**
+
+Hamisításról, akkor beszélünk, ha egy adott támadó a komponensek közti kommunikációt támadja, az adatbázisban valótlan adatot juttat, meglévő adatot illegálisan módosít. 
+
+### **Repudiationing (Tevékenységek letagadása)**
+
+A rendszerünket úgy kell kialakítani, hogy az egyes elvégzett műveletekről egyértelműen be tudjuk azonosítani, hogy ki hajtotta végre azokat. Ennek kiemelt jelentőssége van az adminisztrátor szerepkörrel rendelkező felhasználók esetén, mivel a rendszerben tárolt adatokat szabadon módosíthatják és törölhetik, így több kárt tudnak okozni, mint egy belépett felhasználó.
+
+### **Information disclosure (Információ szivárgás)**
+
+Információszivárgásról akkor bezsélünk, ha egy támadó hozzájutott valamilyen a rendszerben tárolt adathoz. Ennek elkerülése miatt biztosítani kell, hogy mindig csak a szükséges adatokat továbbítjuk az egyes komponensek között, azok kommunikációs csatornáját elérhetetlenné tesszük mindenki, beleértve a felhasználók számára is.
+
+### **Denial of service (Szolgáltatás-megtagadás)**
+
+Szolgáltatásmegtagadás alapú támadások során a támadó a rendszert, vagy annak valamely komponensét olyan szinten terheli, hogy azt a tényleges felhazsnálók nem érik el. Ilyen támadási szcenáriók (abuse case) lehetnek például:
+
+* Nagyon sok kérés egyidejű küldésével terheli a rendszert és annak erőforrásait (DDos attack), ezt folytatja amíg a szolgáltatás telejsen elérhetetlenné nem válik.
+* Nagy mennyiségű helytelen adattal feltölti a támadó a rendelkezésre álló tárhelyet, így azta  rendszer nem tudja a továbbiakban használni.
+
+### **Elevation of privilege (Jogosultsági szint emelése)**
+
+Ezen fajta támadás lényege az, hogy a támadó valahjogy eléri, hogy az általa használt felhasználó magasabb szerepkörbe kerüljön, ezzel a nagyobb jogosultsági körrel, pedig más támadásokra is emgteremti a lehetőséget. Jelen alkalmazásban ez azt jelenti, hogy a felhasználó eléri, hogy adminisztrátor szerepkörbe kerüljön, amjd ezt kihasználva láthatja és módosíthatja a rendszerben szereplő összes adatot.
+    
