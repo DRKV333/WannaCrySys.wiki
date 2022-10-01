@@ -72,24 +72,6 @@ A biztonsági követelményeket a CIA + AAA szabvány szerint kerültek specifik
 
 <strong>Naplózás (Accounting):</strong>
  * A rendszernek a felhasználók és az adminisztrátorok minden lépését naplóznia kell a rendszernek, hogy az esetleges visszaélések esetén visszakereshető legyen, hogy melyik felhasználó mit csinált a rendszerben.
- 
-<strong>Elérhetőség (Availability):</strong>
- * A szolgáltatás tetszőleges időben elérhető.
- * A felhasználók a szolgáltatás minden funkcióját bármikor használhatják.
-
-<strong>Autentikáció (Authentication):</strong>
- * A rendszer használatához a felhasználóknak azonosítaniuk kell magukat.
- * A rendszerben lévő bármely funkció csak autentikált felhasználók számára elérhető.
-
-<strong>Hozzáférésvédelem (Authorization):</strong>
- * Az adminisztrátorok módosíthatják más felhasználók adatait.
- * Csak az adminisztrátori szerepkörrel rendelkező felhasználók módosíthatják, vagy törölhetik más felhasználók adatait.
- * A felhasználók csak a saját megadott adataikat módosíthatják.
- * A felhasználók csak a saját adataikat módosíthatják a rendszerben.
-
-<strong>Naplózás (Accounting):</strong>
- * A rendszernek a felhasználók és az adminisztrátorok minden lépését naplóznia kell a rendszernek, hogy az esetleges visszaélések esetén visszakereshető legyen, hogy melyik felhasználó mit csinált a rendszerben.
-
 
  # Threat assessment
 
