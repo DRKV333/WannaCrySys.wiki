@@ -24,7 +24,7 @@ A rendszerben két aktor található: a **felhasználó** és az **adminisztrát
 
 _A felhasználó lehetséges interakcióit bemutató usecase diagram:_
 
-![usecase_user](https://user-images.githubusercontent.com/61555703/193323781-0fb7de40-0c11-467c-8028-a3e1771f7b1f.png)
+![usecase_user](https://user-images.githubusercontent.com/30904009/193577875-82519a84-131f-43a3-b50a-f31accfe20cf.png)
 
 Az adminisztrátor rendelkezik a felhasználó összes jogosultságával, kivéve a regisztrációt. Ezeken felül képes más felhasználók profilját, megjegyzését, illetve feltöltött CAFF fájlját módosítani, illetve törölni.
 
