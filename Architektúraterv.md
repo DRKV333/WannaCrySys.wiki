@@ -149,6 +149,6 @@ A C++ nyelven írt kód ellenőrzésére automatikus statikus analízis eszköz�
 
 A C# kódot automatikus statikus analízisnek vetjük alá, a fejlesztőeszközbe integrált eszközök segítségével. (pl: SonarLint) A funkcionális követelmények teljesülését unit tesztek készítésével ellenőrizzük.
 
-# A Flutter mobil kliens tesztelése
+## A Flutter mobil kliens tesztelése
 
 A Dart kódon automatikus statikus analízist végzünk, a Dart SDK beépített linter funkcióinak felhasználásával. A funkcionális követelmények teljesülését manuális, informális end-to-end tesztelés által ellenőrizzük.
