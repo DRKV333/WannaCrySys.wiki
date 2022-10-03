@@ -1,6 +1,6 @@
 # Bevezetés
 
-A projekt célja egy online áruház rendszer megvalósítása, mely CAFF formátumú animált képfájlok megosztását teszi lehetővé. A felhasználók regisztráció, illetve bejelentkezés után CAFF fájlokat töltenek fel, egy, a képhez rendelt cím megadása mellett. A felhasználók kereshetnek cím alapján az összes, a rendszerbe feltöltött CAFF fájl között. Ezeket a fájlokat a felhasználók megvásárolhatják, letölthetik, valamint megjegyzéseket fűzhetnek hozzájuk. Egy felhasználó csak akkor tölthet le egy adott CAFF fájlt, ha előzőleg azt már megvásárolta. Egy CAFF fájl címét csak annak feltöltője módosíthatja, aki a CAFF fájlt ki is törölheti. A megjegyzéseket módosíthatja, vagy kitörölheti azok írója.
+A projekt célja egy online áruház rendszer megvalósítása, mely CAFF formátumú animált képfájlok megosztását teszi lehetővé. A felhasználók regisztráció, illetve bejelentkezés után CAFF fájlokat töltenek fel, egy, a képhez rendelt cím megadása mellett. A felhasználók kereshetnek cím alapján az összes, a rendszerbe feltöltött CAFF fájl között. Ezeket a fájlokat a felhasználók megvásárolhatják, letölthetik, valamint megjegyzéseket fűzhetnek hozzájuk. Egy felhasználó csak akkor tölthet le egy adott CAFF fájlt, ha előzőleg azt már megvásárolta. Egy CAFF fájl címét csak annak feltöltője módosíthatja, aki a CAFF fájlt ki is törölheti. A megjegyzéseket módosíthatja, vagy kitörölheti azok írója. A rendszer minden felhasználóról tárol bizonyos adatokat (pl: felhasználó név), melyeket a regisztráció során meg kell adni. A felhasználók saját adataikat regisztráció után is módosíthatják. Ezek az adatok felhasználhatók a CAFF fájlok, illetve kommentek tulajdonosának megnevezésére a kliens felületen.
 
 A rendszer rendelkezik még egy adminisztrátor felhasználóval is, aki bármilyen erőforráshoz (CAFF fájlok, megjegyzések) hozzáférhet, mintha azok feltöltője/tulajdonosa lenne.
 
@@ -9,6 +9,8 @@ Az online áruházat a felhasználók egy Flutter alapú mobil kliens segítség
 ## A felhasználók által elérhető funkciók
 
 * Regisztráció
+* Felhasználói adatok módosítása
+* Felhasználói profil törlése
 * Bejelentkezés
 * CAFF fájl feltöltése (a cím megadása mellett)
 * CAFF fájl törlése
