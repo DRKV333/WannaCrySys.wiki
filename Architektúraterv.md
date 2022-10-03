@@ -1,6 +1,6 @@
 # Bevezetés
 
-A projekt célja egy online "áruház" rendszer megvalósítása, mely CAFF formátumú animált képfájlok megosztását teszi lehetővé. A felhasználók regisztráció, illetve bejelentkezés után CAFF fájlokat töltenek fel, egy, a képhez rendelt cím megadása mellett. A felhasználók kereshetnek cím alapján az összes, a rendszerbe feltöltött CAFF fájl között. Ezeket a fájlokat a felhasználók letölthetik, valamint megjegyzéseket fűzhetnek hozzájuk. Egy CAFF fájl címét csak annak feltöltője módosíthatja, aki a CAFF fájlt ki is törölheti. A megjegyzéseket módosíthatja, vagy kitörölheti azok írója.
+A projekt célja egy online áruház rendszer megvalósítása, mely CAFF formátumú animált képfájlok megosztását teszi lehetővé. A felhasználók regisztráció, illetve bejelentkezés után CAFF fájlokat töltenek fel, egy, a képhez rendelt cím megadása mellett. A felhasználók kereshetnek cím alapján az összes, a rendszerbe feltöltött CAFF fájl között. Ezeket a fájlokat a felhasználók megvásárolhatják, letölthetik, valamint megjegyzéseket fűzhetnek hozzájuk. Egy felhasználó csak akkor tölthet le egy adott CAFF fájlt, ha előzőleg azt már megvásárolta. Egy CAFF fájl címét csak annak feltöltője módosíthatja, aki a CAFF fájlt ki is törölheti. A megjegyzéseket módosíthatja, vagy kitörölheti azok írója.
 
 A rendszer rendelkezik még egy adminisztrátor felhasználóval is, aki bármilyen erőforráshoz (CAFF fájlok, megjegyzések) hozzáférhet, mintha azok feltöltője/tulajdonosa lenne.
 
@@ -14,6 +14,7 @@ Az online áruházat a felhasználók egy Flutter alapú mobil kliens segítség
 * CAFF fájl törlése
 * CAFF fájl címének módosítása
 * Keresés az összes CAFF fájl között cím alapján
+* CAFF fájl megvásárlása
 * CAFF fájl letöltése
 * CAFF fájlhoz megjegyzés fűzése
 * Megjegyzés törlése
@@ -68,6 +69,7 @@ A biztonsági követelményeket a CIA + AAA szabvány szerint kerültek specifik
 
 <strong>Hozzáférésvédelem (Authorization):</strong>
  * A felhasználók csak a saját adataikhoz férnek hozzá.
+ * A felhasználók csak azokat a CAFF fájlokat tölthetik le, melyekhez vásárlás útján hozzáférést szereztek.
  * Csak az adminisztrátori szerepkörrel rendelkező felhasználók férhetnek hozzá más felhasználók adataihoz.
 
 <strong>Naplózás (Accounting):</strong>
