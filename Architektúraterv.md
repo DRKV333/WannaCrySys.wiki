@@ -135,3 +135,20 @@ Szolgáltatásmegtagadás alapú támadások során a támadó a rendszert, vagy
 
 Ezen fajta támadás lényege az, hogy a támadó valahjogy eléri, hogy az általa használt felhasználó magasabb szerepkörbe kerüljön, ezzel a nagyobb jogosultsági körrel, pedig más támadásokra is emgteremti a lehetőséget. Jelen alkalmazásban ez azt jelenti, hogy a felhasználó eléri, hogy adminisztrátor szerepkörbe kerüljön, amjd ezt kihasználva láthatja és módosíthatja a rendszerben szereplő összes adatot.
     
+# Tesztelési terv
+
+Annak érdekében, hogy biztosítsuk az elkészült szoftver megfelelését az eddig leírt funkcionális, valamint biztonsági követelményeknek, különböző tesztelési módszereket tervezünk alkalmazni. A projekt komponensei különböző keretrendszereket használnak, így ezekhez mind különböző tesztelési technológiák érhetők el.
+
+Keretrendszertől függetlenül a projekt minden részére alkalmazható a manuális code review módszere. A megírt kódot informális ellenőrzésnek vetjük alá, melyet olyan személy végez, aki nem vett részt közvetlenül az adott kódrészlet létrehozásában.
+
+## A natív modul tesztelése
+
+A C++ nyelven írt kód ellenőrzésére automatikus statikus analízis eszközöket használunk. (pl: SonarLint, CppCheck) Ezek futtatása a fejlesztési folyamat részeként történik, közvetlenül a fejlesztőeszközbe integráltan. Gyakori memória kezelési hibák detektálásának céljából a fordító beépített address sanitizer funkcióját alkalmazzuk. Mélyrehatóbb elemzés fuzzer eszköz alkalmazásával történik.
+
+## Az ASP.NET szerver tesztelése
+
+A C# kódot automatikus statikus analízisnek vetjük alá, a fejlesztőeszközbe integrált eszközök segítségével. (pl: SonarLint) A funkcionális követelmények teljesülését unit tesztek készítésével ellenőrizzük.
+
+# A Flutter mobil kliens tesztelése
+
+A Dart kódon automatikus statikus analízist végzünk, a Dart SDK beépített linter funkcióinak felhasználásával. A funkcionális követelmények teljesülését manuális, informális end-to-end tesztelés által ellenőrizzük.
