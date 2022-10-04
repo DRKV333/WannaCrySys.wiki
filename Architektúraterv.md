@@ -152,3 +152,10 @@ A C# kódot automatikus statikus analízisnek vetjük alá, a fejlesztőeszközb
 ## A Flutter mobil kliens tesztelése
 
 A Dart kódon automatikus statikus analízist végzünk, a Dart SDK beépített linter funkcióinak felhasználásával. A funkcionális követelmények teljesülését manuális, informális end-to-end tesztelés által ellenőrizzük.
+
+# Architektúra tervek
+
+## A rendszer architektúrája
+
+![Component Diagram](https://user-images.githubusercontent.com/47665690/193909651-ab4f8d55-89bb-4c1b-913d-3dcd4c1a8330.png)
+
