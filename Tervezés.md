@@ -93,7 +93,11 @@ A fizikai assetek közé soroljuk az elkészült alkalmazást futtatásához sz�
 
 ### **Logikai assetek**
 
-A rendszert alkotó belső (nem fizikai) komponenseket logikai assetként kezeljük, általánosan ezek azok a szoftverkomponensek, melyek a korábban ismertetett funkciókat megvalósítják. Ilyen komponens például a mobilalkalmazás, amin keresztül a felhasználók használhatják a rendszert, másképpen fogalmazva ez az a komponens, amin keresztül a külvilágból a rendszer elérhető. Hasonlóképp logikai assetnek számít a kliensalkalmazás kéréseit kezelő webszerver, valamint a CAFF formátumú fájlokat menedzselő komponens, ami CAFF parser segítségével dolgozza fel a feltöltött fájlok tartalmát. Továbbá, ebbe a kategóriába tartozik az authentikációt és authorizációt megvalósító komponensünk és az adatok kezeléséért felelős assetünk is, amely közvetlen az adatbázissal kommunikál.
+A rendszert alkotó belső (nem fizikai) komponenseket logikai assetként kezeljük, általánosan ezek azok a szoftverkomponensek, melyek a korábban ismertetett funkciókat megvalósítják. Ilyen komponens például a kliensalkalmazásból (mobil alkalmazás) érkező felhasználói kéréseket kezelő webszerver. Mivel minden tevékenység bejelentkezéshez kötött, szükség van egy autentikációt megvalósító komponensre. Ennek a komponensnek szüksége van a felhasználók adataira, ezeket egy adatbázisban fogunk tárolni, amelynek kezeléséért a felhasználói adatkezelő komponens felel. A képeket feltöltéskor, illetve letöltéskor a CAFF data controller komponens kezeli. Ez tartja a kapcsolatot a már eddig feltöltött képek adatbázisával, illetve a CAFF formátumú fájlokat feldolgozó komponenssel. Utóbbinak elküldi a nyers, felhasználó által feltöltött képet és az pedig visszaadja a feldolgozott CAFF fájlt. Mindezek mellett biztosítani kell, hogy valóban csak a bejelentkezett felhasználók tölthessenek fel, módosíthassanak, töröljenek képeket, valamint csak az adminisztrátorok kezelhessék más felhasználók adatait, képeit, így szükség van egy authorizációs komponensre is. Ez a komponens dönti el, hogy a kérést végrehajtani kívánó felhasználó rendelkezik-e a megfelelő jogosultsági szinttel, azaz végrehajtásra kerülhet-e az adott művelet, vagy sem. 
+
+<i>Ezek alapján a rendszer adatfolyam ábrája:</i>
+
+<img src="https://user-images.githubusercontent.com/61555703/194647818-1c00efc4-eceb-4384-9503-bbedac5a69ab.png" alt="data_flow" width="800" />
 
  ## **Támadó modellek meghatározása**
 
@@ -134,7 +138,7 @@ Szolgáltatásmegtagadás alapú támadások során a támadó a rendszert, vagy
 ### **Elevation of privilege (Jogosultsági szint emelése)**
 
 Ezen fajta támadás lényege az, hogy a támadó valahjogy eléri, hogy az általa használt felhasználó magasabb szerepkörbe kerüljön, ezzel a nagyobb jogosultsági körrel, pedig más támadásokra is emgteremti a lehetőséget. Jelen alkalmazásban ez azt jelenti, hogy a felhasználó eléri, hogy adminisztrátor szerepkörbe kerüljön, amjd ezt kihasználva láthatja és módosíthatja a rendszerben szereplő összes adatot.
-    
+
 # Tesztelési terv
 
 Annak érdekében, hogy biztosítsuk az elkészült szoftver megfelelését az eddig leírt funkcionális, valamint biztonsági követelményeknek, különböző tesztelési módszereket tervezünk alkalmazni. A projekt komponensei különböző keretrendszereket használnak, így ezekhez mind különböző tesztelési technológiák érhetők el.
