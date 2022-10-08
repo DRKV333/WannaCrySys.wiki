@@ -159,38 +159,43 @@ Ezeken kívül biztosítanunk kell azt is, hogy egy autentikált felhasználó, 
 
 ## A rendszer viselkedése
 
-A rendszer fontosabb folyamataihoz tartozó működést szekvencia diagrammok segítségével jelenítettük meg a tervben. Ilyen folyamatok a felhasználó regisztrációja, bejelentkezése, CAFF fájl feltöltése, CAFF fájl címének a módosítása és a CAFF fájl törlése. Az egyes interakciók a visszakereshetőség miatt loggolásra kerülnek a rendszerben.
+A rendszer fontosabb folyamataihoz tartozó működést, szekvencia diagrammok segítségével jelenítettük meg a tervben. Ilyen folyamatok a felhasználó regisztrációja, bejelentkezése, CAFF fájl feltöltése, CAFF fájl címének a módosítása és a CAFF fájl törlése. Az egyes interakciók a visszakereshetőség miatt loggolásra kerülnek a rendszerben.
 
-### felhasználó regisztrációja
+### Felhasználó regisztrációja
 
-A felhasználó a regisztációhoz szükséges adatok (felhasználónév, jelszó) megadásával kezdi meg a regisztrációs folyamatot. A regisztrációs adatokat a UserManagement komponens kapja meg, majd eldönti, hogy létezik-e felhasználó az adott névvel. Ha nem létezik akkor ellenőrzi, hogy a jelszó megfelel e a password policy szabályainak, ha igen sikeres a regisztráció, ha nem akkor sikertelen. Abban az esetben, ha a felhasználó által megadott név már létezik a rendszerben, akkor a regisztráció sikertelen.
+A felhasználó a regisztációhoz szükséges adatok (felhasználónév, jelszó) megadásával kezdi meg a regisztrációs folyamatot. A regisztrációs adatokat a UserManagement komponens kapja meg, majd eldönti, hogy létezik-e felhasználó az adott névvel. Ha nem létezik akkor ellenőrzi, hogy a jelszó megfelel-e a password policy szabályainak. Ha igen, sikeres a regisztráció, ha nem akkor sikertelen. Abban az esetben, ha a felhasználó által megadott név már létezik a rendszerben, akkor a regisztráció sikertelen.
 
-![registration](https://user-images.githubusercontent.com/61682207/194039013-29190bcf-a894-4edc-9aee-4385b4bdcd2b.PNG)
+![registration](https://user-images.githubusercontent.com/61682207/194725397-68ef78b6-d2df-46e6-82a2-6cb26e2eef7e.PNG)
 
-### felhasználó bejelnetkezése
+### Felhasználó bejelentkezése
 
-A felhasználó megadja a bejelentkezéshez szükséges adatokat. Az adatok a UserManagement komponenshez kerülnek, ahol a rendszer feldolgozza az adatokat és eldönti, hogy a felhasználó regisztrávla van-e. Ha a megadott adatok hozzárendelhetők egy felhasználóhoz a rendszerben, akkor a felhasználó bejelnetkeztetése végbemegy. Ha a felhasználó nem létezik a rendszerben, vagy rossz felhasználónév, jelszó párost ad meg a felhasználó, akkor a bejelentkezés sikertelen.
+A felhasználó megadja a bejelentkezéshez szükséges adatokat. Az adatok a UserManagement komponenshez kerülnek, ahol a rendszer feldolgozza az adatokat és eldönti, hogy a felhasználó regisztrálva van-e. Ha a megadott adatok hozzárendelhetők egy felhasználóhoz a rendszerben, akkor a felhasználó bejelnetkeztetése megtörténik. Ha a felhasználó nem létezik a rendszerben, vagy rossz felhasználónév, jelszó párost ad meg, akkor a bejelentkezés sikertelen.
 
-![login](https://user-images.githubusercontent.com/61682207/194038980-b4580a94-8e13-4be0-9257-90f052bcbfc4.PNG)
+![login](https://user-images.githubusercontent.com/61682207/194725564-a86a6952-1a92-47a9-88dc-0d0e7c1dfba1.PNG)
 
 ### CAFF fájl feltöltése
 
-A CAFF fájl feltöltését, a CAFFManager komponens kezeli. A komponens először ellenőrzi, hogy a felhasználó azonosítva van-e, ha igen akkor megkezdi a fájl feltöltését a rendszerbe. Ha a felhasználó nincs azonosítva akkor a feltöltés sikertelen.
+A CAFF fájl feltöltését, a CAFFManager komponens kezeli. A komponens először ellenőrzi, hogy a felhasználó azonosítva van-e, ha igen akkor elvégzi a fájl parszolását, majd megkezdi a fájl feltöltését a rendszerbe. Ha a felhasználó nincs azonosítva akkor a feltöltés sikertelen.
 
-![caff_upload](https://user-images.githubusercontent.com/61682207/194038930-13fe080e-df8a-4013-96ea-470649a83a81.PNG)
+![caff_upload](https://user-images.githubusercontent.com/61682207/194725595-b97f5398-076e-4d8d-b832-e21565b9c88b.PNG)
 
 ### CAFF fájl címének a módosítása
 
-A CAFF fájl címének a módosítását a CAFFManager komponens végzi. Ilyenkor a felhasználó kiválasztja, hogy melyik fájlt szeretné módosítani és megadja az új címet. A CAFFManager a UserManager komponenshez fordul és ellenőrzi, hogy a felhasználónak van-e joga módosítani a fájlt. Ha igen a fájl módosítása végbemegy, ha nem a módosítás sikertelen.
+A CAFF fájl címének a módosítását a CAFFManager komponens végzi. Ilyenkor a felhasználó kiválasztja, hogy melyik fájlt szeretné módosítani és megadja az új címet. A CAFFManager a UserManager komponenshez fordul és ellenőrzi, hogy a felhasználónak van-e joga módosítani a fájlt. Ha igen, a fájl módosítása megtörténik, ha nem a módosítás sikertelen.
 
-![modify_title](https://user-images.githubusercontent.com/61682207/194038900-2c248ab8-7f81-4c88-a97d-354d96e0d394.PNG)
+![modify_title](https://user-images.githubusercontent.com/61682207/194725651-8b471c4a-0925-4352-a6e0-72bb978b813f.PNG)
 
 ### CAFF fájl törlése
 
-A CAFF fájl törlését a CAFFManager komponens végzi. A CAFFManager komponens először ellenőrzi, hogy a felhasználónak van-e joga a fájl törléséhez, ha igen akkor törli a fájlt, ha nem akkor a fájl törlésének folyamata sikertelen.
+A CAFF fájl törlését a CAFFManager komponens végzi. A CAFFManager komponens először ellenőrzi, hogy a felhasználónak van-e joga a fájl törléséhez. Ha igen, akkor törli a fájlt, ha nem akkor a fájl törlésének folyamata sikertelen.
 
-![delete](https://user-images.githubusercontent.com/61682207/194038882-a4880b38-5948-40ce-8839-a6c38233801a.PNG)
+![delete](https://user-images.githubusercontent.com/61682207/194725674-536d7a2e-8456-40e7-af47-cb503e1bb70e.PNG)
 
+### Komment módosítása
+
+A komment módosítása folyamatnál a CAFFManager komponens először megvizsgáltatja a UserManager segítségével, hogy az adott felhasználónak, van-e joga ahhoz, hogy módosítsa a fájlt. Ha a felhasználó módosíthatja, akkor, a fájl megjegyzése módosul és vissza mentésre kerül az adatbázisba. Ha a felhasználónak nincs joga módosítani a megjegyzést, akkor a folyamat hibás.
+
+![modify_comment](https://user-images.githubusercontent.com/61682207/194725801-aec3c82e-64f3-4c5c-a8c2-6c58ef4ccda2.PNG)
 
 # Tesztelési terv
 
