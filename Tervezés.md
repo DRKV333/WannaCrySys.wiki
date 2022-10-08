@@ -77,29 +77,29 @@ A biztonsági követelményeket a CIA + AAA szabvány szerint kerültek specifik
 <strong>Naplózás (Accounting):</strong>
  * A rendszernek a felhasználók és az adminisztrátorok minden lépését naplóznia kell a rendszernek, hogy az esetleges visszaélések esetén visszakereshető legyen, hogy melyik felhasználó mit csinált a rendszerben.
 
- # Threat assessment
+# Threat assessment
 
- ## **Assetek meghatározása**
+## **Assetek meghatározása**
 
- A threat assessment első lépéseként azonosítjuk az elkészülendő rendszerben szereplő asseteket a korábbiakban definiált use-case-ek iteratív elemzésével, a szintén korábbiakban definiált biztonsági követelményeket is szemelőtt tartva.
+A threat assessment első lépéseként azonosítjuk az elkészülendő rendszerben szereplő asseteket a korábbiakban definiált use-case-ek iteratív elemzésével, a szintén korábbiakban definiált biztonsági követelményeket is szem előtt tartva.
 
- ### **Emberi assetek**
+**Emberi assetek**
 
-Emberi assetnek számítanak a rendszerrrel interakcióiba lépő felhasználók, illetve a kitüntetett szerepkörrel rendelkező adminisztrátor felhasználó is. Továbbá a rendszert üzemeltető dolgozókat, valamint a fizikai assetek tulajdonosait is idesorolhatjuk.
+Emberi assetnek számítanak a rendszerrel interakcióiba lépő felhasználók, illetve a kitüntetett szerepkörrel rendelkező adminisztrátor felhasználó is. Továbbá a rendszert üzemeltető dolgozókat, valamint a fizikai assetek tulajdonosait is idesorolhatjuk.
 
-### **Fizikai assetek**
+**Fizikai assetek**
 
 A fizikai assetek közé soroljuk az elkészült alkalmazást futtatásához szükséges fizikai szervereket, az alkalmazás működéséhez szükséges adatokat tároló adatbázist és fizikai tárhelyeket. Ezeken kívül az alkalmazás eléréséhez szükséges hálózati eszközök is ide sorolhatóak.
 
-### **Logikai assetek**
+**Logikai assetek**
 
-A rendszert alkotó belső (nem fizikai) komponenseket logikai assetként kezeljük, általánosan ezek azok a szoftverkomponensek, melyek a korábban ismertetett funkciókat megvalósítják. Ilyen komponens például a mobilalkalmazás, amin keresztül a felhasználók használhatják a rendszert, másképpen fogalmazva ez az a komponens, amin keresztül a külvilágból a rendszer elérhető. Hasonlóképp logikai assetnek számít a kliensalkalmazás kéréseit kezelő webszerver, valamint a CAFF formátumú fájlokat menedzselő komponens, ami CAFF parser segítségével dolgozza fel a feltöltött fájlok tartalmát. Továbbá, ebbe a kategóriába tartozik az authentikációt és authorizációt megvalósító komponensünk és az adatok kezeléséért felelős assetünk is, amely közvetlen az adatbázissal kommunikál.
+A rendszert alkotó belső (nem fizikai) komponenseket logikai assetként kezeljük, általánosan ezek azok a szoftverkomponensek, melyek a korábban ismertetett funkciókat megvalósítják. Ilyen komponens például a mobilalkalmazás, amin keresztül a felhasználók használhatják a rendszert, másképpen fogalmazva ez az a komponens, amin keresztül a külvilágból a rendszer elérhető. Hasonlóképp logikai assetnek számít a kliensalkalmazás kéréseit kezelő webszerver, valamint a CAFF formátumú fájlokat menedzselő komponens, ami CAFF parser segítségével dolgozza fel a feltöltött fájlok tartalmát. Továbbá, ebbe a kategóriába tartoznak az autentikációt és autorizációt megvalósító komponenseink, a felhasználói adatok kezeléséért felelős kontrollerünk és a felhasználói adatokat tároló adatbázis is.
 
- ## **Támadó modellek meghatározása**
+## **Támadó modellek meghatározása**
 
  A threat assessment második lépéseként azonosítjuk az elkészülendő rendszer komponenseinek, a rendszert alkotó assetek potenciális gyengeségeit és a lehetséges veszélyforrásokat. Utóbbi rendszerezéséhez a Microsoft STRIDE keretrendszert használjuk, melynek elemeit vesszük sorra az alábbiakban. Egyes elemekhez példaként támadási szcenáriókat (abuse case-ek) is felsorolunk.
 
-### **Spoofing (Megszemélyesítés)**
+**Spoofing (Megszemélyesítés)**
 
 Az ezzel kapcsolatos veszély elsősorban az, hogy egy külső szereplő, másnéven támadó, egy hiteles felhasználónak adja ki magát, az ő fiókját használva műveleteket végez a rendszerben. Ilyen támadási szcenáriók (abuse case) lehetnek például:
 
@@ -112,46 +112,40 @@ Az ezzel kapcsolatos veszély elsősorban az, hogy egy külső szereplő, másn�
 
 Ide sorolható az az eset is, hogy egy adott támadó nem egy adott felhasználót személyesít meg, hanem egy adott komponensét a rendszernek, a tervezéskor erre is gondolni kell.
 
-### **Tampering (Hamisítás)**
+**Tampering (Hamisítás)**
 
 Hamisításról, akkor beszélünk, ha egy adott támadó a komponensek közti kommunikációt támadja, az adatbázisban valótlan adatot juttat, meglévő adatot illegálisan módosít. 
 
-### **Repudiationing (Tevékenységek letagadása)**
+**Repudiationing (Tevékenységek letagadása)**
 
-A rendszerünket úgy kell kialakítani, hogy az egyes elvégzett műveletekről egyértelműen be tudjuk azonosítani, hogy ki hajtotta végre azokat. Ennek kiemelt jelentőssége van az adminisztrátor szerepkörrel rendelkező felhasználók esetén, mivel a rendszerben tárolt adatokat szabadon módosíthatják és törölhetik, így több kárt tudnak okozni, mint egy belépett felhasználó.
+A rendszerünket úgy kell kialakítani, hogy az egyes elvégzett műveletekről egyértelműen be tudjuk azonosítani, hogy ki hajtotta végre azokat. Ennek kiemelt jelentősége van az adminisztrátor szerepkörrel rendelkező felhasználók esetén, mivel a rendszerben tárolt adatokat szabadon módosíthatják és törölhetik, így több kárt tudnak okozni, mint egy belépett felhasználó.
 
-### **Information disclosure (Információ szivárgás)**
+**Information disclosure (Információ szivárgás)**
 
-Információszivárgásról akkor bezsélünk, ha egy támadó hozzájutott valamilyen a rendszerben tárolt adathoz. Ennek elkerülése miatt biztosítani kell, hogy mindig csak a szükséges adatokat továbbítjuk az egyes komponensek között, azok kommunikációs csatornáját elérhetetlenné tesszük mindenki, beleértve a felhasználók számára is.
+Információszivárgásról akkor beszélünk, ha egy támadó hozzájutott valamilyen a rendszerben tárolt adathoz. Ennek elkerülése miatt biztosítani kell, hogy mindig csak a szükséges adatokat továbbítjuk az egyes komponensek között, azok kommunikációs csatornáját elérhetetlenné tesszük mindenki, beleértve a felhasználók számára is.
 
-### **Denial of service (Szolgáltatás-megtagadás)**
+**Denial of service (Szolgáltatás-megtagadás)**
 
-Szolgáltatásmegtagadás alapú támadások során a támadó a rendszert, vagy annak valamely komponensét olyan szinten terheli, hogy azt a tényleges felhazsnálók nem érik el. Ilyen támadási szcenáriók (abuse case) lehetnek például:
+Szolgáltatásmegtagadás alapú támadások során a támadó a rendszert, vagy annak valamely komponensét olyan szinten terheli, hogy azt a tényleges felhasználók nem érik el. Ilyen támadási szcenáriók (abuse case) lehetnek például:
 
-* Nagyon sok kérés egyidejű küldésével terheli a rendszert és annak erőforrásait (DDos attack), ezt folytatja amíg a szolgáltatás telejsen elérhetetlenné nem válik.
-* Nagy mennyiségű helytelen adattal feltölti a támadó a rendelkezésre álló tárhelyet, így azta  rendszer nem tudja a továbbiakban használni.
+* Nagyon sok kérés egyidejű küldésével terheli a rendszert és annak erőforrásait (DDos attack), ezt folytatja amíg a szolgáltatás teljesen elérhetetlenné nem válik.
+* Nagy mennyiségű helytelen adattal feltölti a támadó a rendelkezésre álló tárhelyet, így azt a rendszer nem tudja a továbbiakban használni.
 
-### **Elevation of privilege (Jogosultsági szint emelése)**
+**Elevation of privilege (Jogosultsági szint emelése)**
 
-Ezen fajta támadás lényege az, hogy a támadó valahjogy eléri, hogy az általa használt felhasználó magasabb szerepkörbe kerüljön, ezzel a nagyobb jogosultsági körrel, pedig más támadásokra is emgteremti a lehetőséget. Jelen alkalmazásban ez azt jelenti, hogy a felhasználó eléri, hogy adminisztrátor szerepkörbe kerüljön, amjd ezt kihasználva láthatja és módosíthatja a rendszerben szereplő összes adatot.
+Ezen fajta támadás lényege az, hogy a támadó valahogy eléri, hogy az általa használt felhasználó magasabb szerepkörbe kerüljön, ezzel a nagyobb jogosultsági körrel, pedig más támadásokra is megteremti a lehetőséget. Jelen alkalmazásban ez azt jelenti, hogy a felhasználó eléri, hogy adminisztrátor szerepkörbe kerüljön, majd ezt kihasználva láthatja és módosíthatja a rendszerben szereplő összes adatot.
     
-# Tesztelési terv
+## **Szükséges biztonsági funkcionalitások**
 
-Annak érdekében, hogy biztosítsuk az elkészült szoftver megfelelését az eddig leírt funkcionális, valamint biztonsági követelményeknek, különböző tesztelési módszereket tervezünk alkalmazni. A projekt komponensei különböző keretrendszereket használnak, így ezekhez mind különböző tesztelési technológiák érhetők el.
+A korábbiakban ismertetett támadó modellek és abuse case-ek alapján szükséges meghatároznunk, hogy az elkészülendő rendszerben milyen biztonsági funkcionalitást szükséges majd megvalósítanunk ahhoz, hogy az alkalmazás minél jobban védve legyen az eggyes támadásokal szemben. 
+    
+Ezen funkcionalitások közül a legelső és talán az egyik legfontosabb az autentikáció kérdése, amit számos módszerrel kivitelezhetünk. Tekintve, hogy a rendszerrel a felhasználók egy mobilalkalmazáson keresztül lépnek kapcsolatba, érdemes lehet az autentikációt jelszóval vagy valamilyen telefonra telepíthető autentikációs szolgáltatást megvalósító alkalmazás segítségével megoldani (pl.: Microsoft Authenticator). Az elkészülendő rendszerünkben az előbbi, jelszavas megoldást fogjuk választani. Az információ szivárgások elkerülése érdekében a jelszavakat hash-elve tároljuk az adatbázisban (hashelés és sózás), továbbá a jelszavakkal kapcsolatban is szabunk meg bizonyos kritériumokat (pl.: jelszó minimális hossza, szükséges karakter típusok). 
 
-Keretrendszertől függetlenül a projekt minden részére alkalmazható a manuális code review módszere. A megírt kódot informális ellenőrzésnek vetjük alá, melyet olyan személy végez, aki nem vett részt közvetlenül az adott kódrészlet létrehozásában.
+Mivel a rendszerben kétféle szerepkör is létezik, ezért szükséges egy szerep alapú autorizációs mechanizmust is implementálnunk. Ezt tokenek segítségével fogjuk megvalósítani, vagyis csak akkor végezhető el egy művelet szerveroldalon, ha a kérés tartalmaz egy érvényes tokent. Ezen token alapján fogjuk meghatározni, hogy a bejelentkezett felhasználónak van-e jogosultsága végrehajtani a kért műveletet.
 
-## A natív modul tesztelése
+Ahhoz, hogy megfelelően védekezzünk a letagadások ellen, szükséges minden elvégzett műveletet logolnunk, ennek legfőképp az adminisztrátorok esetén van szerepe, hiszen ők módosíthatnak a legtöbb dolgot a rendszerben.
 
-A C++ nyelven írt kód ellenőrzésére automatikus statikus analízis eszközöket használunk. (pl: SonarLint, CppCheck) Ezek futtatása a fejlesztési folyamat részeként történik, közvetlenül a fejlesztőeszközbe integráltan. Gyakori memória kezelési hibák detektálásának céljából a fordító beépített address sanitizer funkcióját alkalmazzuk. Mélyrehatóbb elemzés fuzzer eszköz alkalmazásával történik.
-
-## Az ASP.NET szerver tesztelése
-
-A C# kódot automatikus statikus analízisnek vetjük alá, a fejlesztőeszközbe integrált eszközök segítségével. (pl: SonarLint) A funkcionális követelmények teljesülését unit tesztek készítésével ellenőrizzük.
-
-## A Flutter mobil kliens tesztelése
-
-A Dart kódon automatikus statikus analízist végzünk, a Dart SDK beépített linter funkcióinak felhasználásával. A funkcionális követelmények teljesülését manuális, informális end-to-end tesztelés által ellenőrizzük.
+Ezeken kívül biztosítanunk kell azt is, hogy egy autentikált felhasználó, aki jogosultan végez el egy adott műveletet, azzal ne okozhasson kárt a rendszer működésében. Ide tartozik például az, hogy a feltöltendő CAFF fájlok méretét felülről korlátozzuk, nem engedünk bármekkora fájlokat feltölteni, mivel ha egy felhasználó túl nagy fájlt próbál feltölteni, azzal akadályozhatja a szolgáltatás működését, de akár el is fogyaszthatja a rendelkezésre álló memóriát is.
 
 # Architektúra tervek
 
@@ -193,3 +187,21 @@ A CAFF fájl törlését a CAFFManager komponens végzi. A CAFFManager komponens
 
 ![delete](https://user-images.githubusercontent.com/61682207/194038882-a4880b38-5948-40ce-8839-a6c38233801a.PNG)
 
+
+# Tesztelési terv
+
+Annak érdekében, hogy biztosítsuk az elkészült szoftver megfelelését az eddig leírt funkcionális, valamint biztonsági követelményeknek, különböző tesztelési módszereket tervezünk alkalmazni. A projekt komponensei különböző keretrendszereket használnak, így ezekhez mind különböző tesztelési technológiák érhetők el.
+
+Keretrendszertől függetlenül a projekt minden részére alkalmazható a manuális code review módszere. A megírt kódot informális ellenőrzésnek vetjük alá, melyet olyan személy végez, aki nem vett részt közvetlenül az adott kódrészlet létrehozásában.
+
+## A natív modul tesztelése
+
+A C++ nyelven írt kód ellenőrzésére automatikus statikus analízis eszközöket használunk. (pl: SonarLint, CppCheck) Ezek futtatása a fejlesztési folyamat részeként történik, közvetlenül a fejlesztőeszközbe integráltan. Gyakori memória kezelési hibák detektálásának céljából a fordító beépített address sanitizer funkcióját alkalmazzuk. Mélyrehatóbb elemzés fuzzer eszköz alkalmazásával történik.
+
+## Az ASP.NET szerver tesztelése
+
+A C# kódot automatikus statikus analízisnek vetjük alá, a fejlesztőeszközbe integrált eszközök segítségével. (pl: SonarLint) A funkcionális követelmények teljesülését unit tesztek készítésével ellenőrizzük.
+
+## A Flutter mobil kliens tesztelése
+
+A Dart kódon automatikus statikus analízist végzünk, a Dart SDK beépített linter funkcióinak felhasználásával. A funkcionális követelmények teljesülését manuális, informális end-to-end tesztelés által ellenőrizzük.
