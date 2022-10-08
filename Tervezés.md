@@ -93,7 +93,11 @@ A fizikai assetek közé soroljuk az elkészült alkalmazást futtatásához sz�
 
 **Logikai assetek**
 
-A rendszert alkotó belső (nem fizikai) komponenseket logikai assetként kezeljük, általánosan ezek azok a szoftverkomponensek, melyek a korábban ismertetett funkciókat megvalósítják. Ilyen komponens például a mobilalkalmazás, amin keresztül a felhasználók használhatják a rendszert, másképpen fogalmazva ez az a komponens, amin keresztül a külvilágból a rendszer elérhető. Hasonlóképp logikai assetnek számít a kliensalkalmazás kéréseit kezelő webszerver, valamint a CAFF formátumú fájlokat menedzselő komponens, ami CAFF parser segítségével dolgozza fel a feltöltött fájlok tartalmát. Továbbá, ebbe a kategóriába tartoznak az autentikációt és autorizációt megvalósító komponenseink, a felhasználói adatok kezeléséért felelős kontrollerünk és a felhasználói adatokat tároló adatbázis is.
+A rendszert alkotó belső (nem fizikai) komponenseket logikai assetként kezeljük, általánosan ezek azok a szoftverkomponensek, melyek a korábban ismertetett funkciókat megvalósítják. Ilyen komponens például a kliensalkalmazásból (mobil alkalmazás) érkező felhasználói kéréseket kezelő webszerver. Mivel minden tevékenység bejelentkezéshez kötött, szükség van egy autentikációt megvalósító komponensre. Ennek a komponensnek szüksége van a felhasználók adataira, ezeket egy adatbázisban fogunk tárolni, amelynek kezeléséért a felhasználói adatkezelő komponens felel. A képeket feltöltéskor, illetve letöltéskor a CAFF data controller komponens kezeli. Ez tartja a kapcsolatot a már eddig feltöltött képek adatbázisával, illetve a CAFF formátumú fájlokat feldolgozó komponenssel. Utóbbinak elküldi a nyers, felhasználó által feltöltött képet és az pedig visszaadja a feldolgozott CAFF fájlt. Mindezek mellett biztosítani kell, hogy valóban csak a bejelentkezett felhasználók tölthessenek fel, módosíthassanak, töröljenek képeket, valamint csak az adminisztrátorok kezelhessék más felhasználók adatait, képeit, így szükség van egy authorizációs komponensre is. Ez a komponens dönti el, hogy a kérést végrehajtani kívánó felhasználó rendelkezik-e a megfelelő jogosultsági szinttel, azaz végrehajtásra kerülhet-e az adott művelet, vagy sem. 
+
+<i>Ezek alapján a rendszer adatfolyam ábrája:</i>
+
+<img src="https://user-images.githubusercontent.com/61555703/194647818-1c00efc4-eceb-4384-9503-bbedac5a69ab.png" alt="data_flow" width="800" />
 
 ## **Támadó modellek meghatározása**
 
