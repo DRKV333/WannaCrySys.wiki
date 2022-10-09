@@ -155,7 +155,23 @@ Ezeken kívül biztosítanunk kell azt is, hogy egy autentikált felhasználó, 
 
 ## A rendszer architektúrája
 
-![Component Diagram](https://user-images.githubusercontent.com/47665690/193909651-ab4f8d55-89bb-4c1b-913d-3dcd4c1a8330.png)
+![image](https://user-images.githubusercontent.com/47665690/194766386-e4b5715f-f493-4eab-93ff-454aa2f397c6.png)
+
+## A rendszer struktúrája
+
+A rendszer összesen 12 interfészt nyújt a felhasználóknak
+
+**Register:** A felhasználó ezen az interfészen keresztül regisztrálhat.\
+**Login:** Ezen az interfészen keresztül tudnak belépni a felhasználók a rendszerbe.\
+**Create comment:** A felhasználók írhatnak kommenteket a rendszerben.\
+**Modify own comment:** Ezen az interfészen keresztül a felhasználók módosíthatják saját kommentjeiket.\
+**Delete own comment:** Ezen az interfészen keresztül a felhasználók törölhetik saját kommentjeiket.\
+**Delete own profile:** Ezen az interfészen keresztül a felhasználók törölhetik a saját profiljukat.\
+**Upload CAFF file:** Ezen az interfészen keresztül a felhasználó feltölthet egy CAFF fájlt.\
+**Modify own CAFF file:** Ezen az interfészen keresztül a felhasználók módosíthatják saját feltöltött CAFF fájlaikat.\
+**Search CAFF file:** Ezen az interfészen keresztül a felhasználók kereshetnek az összes feltöltött CAFF fájlból.\
+**Buy CAFF file:**: Ezen az interfészen keresztül a felhasználók megvásárolhatják bármelyik feltöltött CAFF fájlt.\
+**Download CAFF file:** Ezen az interfészen keresztül a felhasználók megvásárolhatják a már megvásárolt CAFF fájlaikat.
 
 ## A rendszer viselkedése
 
