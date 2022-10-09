@@ -155,23 +155,27 @@ Ezeken kívül biztosítanunk kell azt is, hogy egy autentikált felhasználó, 
 
 ## A rendszer architektúrája
 
-![image](https://user-images.githubusercontent.com/47665690/194766386-e4b5715f-f493-4eab-93ff-454aa2f397c6.png)
+![image](https://user-images.githubusercontent.com/47665690/194767335-aba27a22-ff3e-4801-ba54-89a982259868.png)
 
 ## A rendszer struktúrája
 
-A rendszer összesen 12 interfészt nyújt a felhasználóknak
+A rendszer összesen 13 interfészt nyújt a felhasználóknak
 
 **Register:** A felhasználó ezen az interfészen keresztül regisztrálhat.\
 **Login:** Ezen az interfészen keresztül tudnak belépni a felhasználók a rendszerbe.\
 **Create comment:** A felhasználók írhatnak kommenteket a rendszerben.\
 **Modify own comment:** Ezen az interfészen keresztül a felhasználók módosíthatják saját kommentjeiket.\
 **Delete own comment:** Ezen az interfészen keresztül a felhasználók törölhetik saját kommentjeiket.\
+**Modify own profile:** Ezen az interfészen keresztül a felhasználók módosíthatják saját személyes adataikat.\
 **Delete own profile:** Ezen az interfészen keresztül a felhasználók törölhetik a saját profiljukat.\
 **Upload CAFF file:** Ezen az interfészen keresztül a felhasználó feltölthet egy CAFF fájlt.\
 **Modify own CAFF file:** Ezen az interfészen keresztül a felhasználók módosíthatják saját feltöltött CAFF fájlaikat.\
 **Search CAFF file:** Ezen az interfészen keresztül a felhasználók kereshetnek az összes feltöltött CAFF fájlból.\
 **Buy CAFF file:**: Ezen az interfészen keresztül a felhasználók megvásárolhatják bármelyik feltöltött CAFF fájlt.\
-**Download CAFF file:** Ezen az interfészen keresztül a felhasználók megvásárolhatják a már megvásárolt CAFF fájlaikat.
+**Download CAFF file:** Ezen az interfészen keresztül a felhasználók megvásárolhatják a már megvásárolt CAFF fájlaikat.\
+**Delete own CAFF file:** Ezen az interfészen keresztül a felhasználók törölhetik a saját CAFF fájlaikat.
+
+A felhasználó hitelesítése és azonosítása a Authentication and Authorization komponens végzi. A felhasználók regisztrálását, belépését, beállítások, illetve a kommentekhez tartozó műveleteket a User manager komponens kezeli. Az adatokat pedig a User Database komponens tárolja. A CAFF fájlok feltöltését, letöltését, a CAFF fájlok közötti keresést a CAFF manager komonens kezeli. A fájlok tárolása a CAFF adatbázisban történik. A CAFF fájlok feldolgozását a CAFF parser komponens végzi.
 
 ## A rendszer viselkedése
 
