@@ -44,7 +44,7 @@ Mivel a backend szolgáltatás a felhasználók a rendszeren kívülről érkez�
 
 <i>A rendszer határai és a külső felhasználók:</i>
 
-![system_borders](https://user-images.githubusercontent.com/61682207/192163751-00fff5a2-c6a7-4c4a-9aed-8c6a052ea82f.png)
+![systemplan](https://user-images.githubusercontent.com/30904009/194890017-b29a2a5a-0a0e-431d-a360-627ec98d1455.png)
 
 A biztonsági követelményeket a CIA + AAA szabvány szerint kerültek specifikálásra, amelyet az alábbi pontok részleteznek:
 
