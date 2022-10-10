@@ -26,13 +26,13 @@ A rendszerben két aktor található: a **felhasználó** és az **adminisztrát
 
 _A felhasználó lehetséges interakcióit bemutató usecase diagram:_
 
-![usecase_user](https://user-images.githubusercontent.com/30904009/193577875-82519a84-131f-43a3-b50a-f31accfe20cf.png)
+[![usecase_user](https://user-images.githubusercontent.com/30904009/193577875-82519a84-131f-43a3-b50a-f31accfe20cf.png)](https://user-images.githubusercontent.com/30904009/193577875-82519a84-131f-43a3-b50a-f31accfe20cf.png)
 
 Az adminisztrátor rendelkezik a felhasználó összes jogosultságával, kivéve a regisztrációt. Ezeken felül képes más felhasználók profilját, megjegyzését, illetve feltöltött CAFF fájlját módosítani, illetve törölni.
 
 _Az adminisztrátor lehetséges interakcióit bemutató usecase diagram:_ 
 
-![usecase_admin](https://user-images.githubusercontent.com/61555703/193323831-4a3d99cf-5fca-433c-8604-da3967ea0109.png)
+[![usecase_admin](https://user-images.githubusercontent.com/61555703/193323831-4a3d99cf-5fca-433c-8604-da3967ea0109.png)](https://user-images.githubusercontent.com/61555703/193323831-4a3d99cf-5fca-433c-8604-da3967ea0109.png)
 
 ## Biztonsági követelmények és célok
 
@@ -44,7 +44,7 @@ Mivel a backend szolgáltatás a felhasználók a rendszeren kívülről érkez�
 
 <i>A rendszer határai és a külső felhasználók:</i>
 
-![systemplan](https://user-images.githubusercontent.com/30904009/194890017-b29a2a5a-0a0e-431d-a360-627ec98d1455.png)
+[![systemplan](https://user-images.githubusercontent.com/30904009/194890017-b29a2a5a-0a0e-431d-a360-627ec98d1455.png)](https://user-images.githubusercontent.com/30904009/194890017-b29a2a5a-0a0e-431d-a360-627ec98d1455.png)
 
 A biztonsági követelményeket a CIA + AAA szabvány szerint kerültek specifikálásra, amelyet az alábbi pontok részleteznek:
 
@@ -97,7 +97,7 @@ A rendszert alkotó belső (nem fizikai) komponenseket logikai assetként kezelj
 
 <i>Ezek alapján a rendszer adatfolyam ábrája:</i>
 
-<img src="https://user-images.githubusercontent.com/61555703/194647818-1c00efc4-eceb-4384-9503-bbedac5a69ab.png" alt="data_flow" width="800" />
+[<img src="https://user-images.githubusercontent.com/61555703/194647818-1c00efc4-eceb-4384-9503-bbedac5a69ab.png" alt="data_flow" width="800" />](https://user-images.githubusercontent.com/61555703/194647818-1c00efc4-eceb-4384-9503-bbedac5a69ab.png)
 
 ## **Támadó modellek meghatározása**
 
@@ -155,7 +155,7 @@ Ezeken kívül biztosítanunk kell azt is, hogy egy autentikált felhasználó, 
 
 ## A rendszer architektúrája
 
-![image](https://user-images.githubusercontent.com/47665690/194767335-aba27a22-ff3e-4801-ba54-89a982259868.png)
+[![image](https://user-images.githubusercontent.com/47665690/194767335-aba27a22-ff3e-4801-ba54-89a982259868.png)](https://user-images.githubusercontent.com/47665690/194767335-aba27a22-ff3e-4801-ba54-89a982259868.png)
 
 ## A rendszer struktúrája
 
@@ -185,37 +185,37 @@ A rendszer fontosabb folyamataihoz tartozó működést, szekvencia diagrammok s
 
 A felhasználó a regisztációhoz szükséges adatok (felhasználónév, jelszó) megadásával kezdi meg a regisztrációs folyamatot. A regisztrációs adatokat a UserManagement komponens kapja meg, majd eldönti, hogy létezik-e felhasználó az adott névvel. Ha nem létezik akkor ellenőrzi, hogy a jelszó megfelel-e a password policy szabályainak. Ha igen, sikeres a regisztráció, ha nem akkor sikertelen. Abban az esetben, ha a felhasználó által megadott név már létezik a rendszerben, akkor a regisztráció sikertelen.
 
-![registration](https://user-images.githubusercontent.com/61682207/194725397-68ef78b6-d2df-46e6-82a2-6cb26e2eef7e.PNG)
+[![registration](https://user-images.githubusercontent.com/61682207/194725397-68ef78b6-d2df-46e6-82a2-6cb26e2eef7e.PNG)](https://user-images.githubusercontent.com/61682207/194725397-68ef78b6-d2df-46e6-82a2-6cb26e2eef7e.PNG)
 
 ### Felhasználó bejelentkezése
 
 A felhasználó megadja a bejelentkezéshez szükséges adatokat. Az adatok a UserManagement komponenshez kerülnek, ahol a rendszer feldolgozza az adatokat és eldönti, hogy a felhasználó regisztrálva van-e. Ha a megadott adatok hozzárendelhetők egy felhasználóhoz a rendszerben, akkor a felhasználó bejelnetkeztetése megtörténik. Ha a felhasználó nem létezik a rendszerben, vagy rossz felhasználónév, jelszó párost ad meg, akkor a bejelentkezés sikertelen.
 
-![login](https://user-images.githubusercontent.com/61682207/194725564-a86a6952-1a92-47a9-88dc-0d0e7c1dfba1.PNG)
+[![login](https://user-images.githubusercontent.com/61682207/194725564-a86a6952-1a92-47a9-88dc-0d0e7c1dfba1.PNG)](https://user-images.githubusercontent.com/61682207/194725564-a86a6952-1a92-47a9-88dc-0d0e7c1dfba1.PNG)
 
 ### CAFF fájl feltöltése
 
 A CAFF fájl feltöltését, a CAFFManager komponens kezeli. A komponens először ellenőrzi, hogy a felhasználó azonosítva van-e, ha igen akkor elvégzi a fájl parszolását, majd megkezdi a fájl feltöltését a rendszerbe. Ha a felhasználó nincs azonosítva akkor a feltöltés sikertelen.
 
-![caff_upload](https://user-images.githubusercontent.com/61682207/194725595-b97f5398-076e-4d8d-b832-e21565b9c88b.PNG)
+[![caff_upload](https://user-images.githubusercontent.com/61682207/194725595-b97f5398-076e-4d8d-b832-e21565b9c88b.PNG)](https://user-images.githubusercontent.com/61682207/194725595-b97f5398-076e-4d8d-b832-e21565b9c88b.PNG)
 
 ### CAFF fájl címének a módosítása
 
 A CAFF fájl címének a módosítását a CAFFManager komponens végzi. Ilyenkor a felhasználó kiválasztja, hogy melyik fájlt szeretné módosítani és megadja az új címet. A CAFFManager a UserManager komponenshez fordul és ellenőrzi, hogy a felhasználónak van-e joga módosítani a fájlt. Ha igen, a fájl módosítása megtörténik, ha nem a módosítás sikertelen.
 
-![modify_title](https://user-images.githubusercontent.com/61682207/194725651-8b471c4a-0925-4352-a6e0-72bb978b813f.PNG)
+[![modify_title](https://user-images.githubusercontent.com/61682207/194725651-8b471c4a-0925-4352-a6e0-72bb978b813f.PNG)](https://user-images.githubusercontent.com/61682207/194725651-8b471c4a-0925-4352-a6e0-72bb978b813f.PNG)
 
 ### CAFF fájl törlése
 
 A CAFF fájl törlését a CAFFManager komponens végzi. A CAFFManager komponens először ellenőrzi, hogy a felhasználónak van-e joga a fájl törléséhez. Ha igen, akkor törli a fájlt, ha nem akkor a fájl törlésének folyamata sikertelen.
 
-![delete](https://user-images.githubusercontent.com/61682207/194725674-536d7a2e-8456-40e7-af47-cb503e1bb70e.PNG)
+[![delete](https://user-images.githubusercontent.com/61682207/194725674-536d7a2e-8456-40e7-af47-cb503e1bb70e.PNG)](https://user-images.githubusercontent.com/61682207/194725674-536d7a2e-8456-40e7-af47-cb503e1bb70e.PNG)
 
 ### Komment módosítása
 
 A komment módosítása folyamatnál a CAFFManager komponens először megvizsgáltatja a UserManager segítségével, hogy az adott felhasználónak, van-e joga ahhoz, hogy módosítsa a fájlt. Ha a felhasználó módosíthatja, akkor, a fájl megjegyzése módosul és vissza mentésre kerül az adatbázisba. Ha a felhasználónak nincs joga módosítani a megjegyzést, akkor a folyamat hibás.
 
-![modify_comment](https://user-images.githubusercontent.com/61682207/194725801-aec3c82e-64f3-4c5c-a8c2-6c58ef4ccda2.PNG)
+[![modify_comment](https://user-images.githubusercontent.com/61682207/194725801-aec3c82e-64f3-4c5c-a8c2-6c58ef4ccda2.PNG)](https://user-images.githubusercontent.com/61682207/194725801-aec3c82e-64f3-4c5c-a8c2-6c58ef4ccda2.PNG)
 
 # Tesztelési terv
 
