@@ -36,11 +36,11 @@ _Az adminisztrátor lehetséges interakcióit bemutató usecase diagram:_
 
 ## Biztonsági követelmények és célok
 
-A funkciók és a követelmények megadása után szükség van még a rendszer és a rendszert körbevevő környezet meghatározására. A funkciók alapján jól látható, hogy a rendszerben több komponens kommunikál egymással valamint a rendszert a rendszer határain kívülről még felhasználók is elérhetik. Mivel a rendszer határain kívülről a felhaszálók elérhetik a belső rendszert ezért ez egy esetleges biztonsági kockázat lehet amivel foglalkozni kell a védelem szempontjából.
+A funkciók és a követelmények megadása után szükség van még a rendszer és a rendszert körbevevő környezet meghatározására. A funkciók alapján jól látható, hogy a rendszerben több komponens kommunikál egymással valamint a rendszert a rendszer határain kívülről még felhasználók is elérhetik. Mivel a rendszer határain kívülről a felhasználók elérhetik a belső rendszert ezért ez egy esetleges biztonsági kockázat lehet amivel foglalkozni kell a védelem szempontjából.
 
-A belső rendszer számos funkciót valósít meg melyekhez különböző komponenseket használ a működés során, ilyen például az adatbázis vagy a a CAFF parser komponens. A működés során biztosítani kell, hogy a külső felhasználók ne férjenek hozzá minden komponenshez mivel ez biztonsági kockázatot jelenthet a rendszer számára.
+A belső rendszer számos funkciót valósít meg melyekhez különböző komponenseket használ a működés során, ilyen például az adatbázis vagy a CAFF parser komponens. A működés során biztosítani kell, hogy a külső felhasználók ne férjenek hozzá minden komponenshez mivel ez biztonsági kockázatot jelenthet a rendszer számára.
 
-Mivel a backend szolgáltatás a felhasználók a rendszeren kívülről érkező kérések formájában érik el ezért biztosítani kell, hogy ez a kapcsolat kellően biztonságos legyen (HTTPS protokoll), és ne legyen hozzáférhető harmadik fél számára.
+Mivel a backend szolgáltatást a felhasználók a rendszeren kívülről érkező kérések formájában érik el ezért biztosítani kell, hogy ez a kapcsolat kellően biztonságos legyen (HTTPS protokoll), és ne legyen hozzáférhető harmadik fél számára.
 
 <i>A rendszer határai és a külső felhasználók:</i>
 
@@ -49,8 +49,8 @@ Mivel a backend szolgáltatás a felhasználók a rendszeren kívülről érkez�
 A biztonsági követelményeket a CIA + AAA szabvány szerint kerültek specifikálásra, amelyet az alábbi pontok részleteznek:
 
 <strong>Bizalmasság (Confidentiality):</strong>
- * A rendszerben tárolt felhasználói adatokat úgy kell tárolni, hogy ahhoz csak a felhasználó és adott esetben a rendszer adminisztrátora férhessen csak hozzá.
- * A felhasználók jelszavait olyan formában tárolja, a rendszer, hogy azt senki ne ismerhesse fel, beleértve a felhasználót és az adminisztrátort is.
+ * A rendszerben tárolt felhasználói adatokat úgy kell tárolni, hogy ahhoz csak a felhasználó és adott esetben a rendszer adminisztrátora férhessen hozzá.
+ * A felhasználók jelszavait olyan formában tárolja a rendszer, hogy azt senki ne ismerhesse fel, beleértve a felhasználót és az adminisztrátort is.
  * A jelszó az adatbázisban hashelt formában tárolódik.
 
 <strong>Integritás (Integrity):</strong>
@@ -105,7 +105,7 @@ A rendszert alkotó belső (nem fizikai) komponenseket logikai assetként kezelj
 
 **Spoofing (Megszemélyesítés)**
 
-Az ezzel kapcsolatos veszély elsősorban az, hogy egy külső szereplő, másnéven támadó, egy hiteles felhasználónak adja ki magát, az ő fiókját használva műveleteket végez a rendszerben. Ilyen támadási szcenáriók (abuse case) lehetnek például:
+Az ezzel kapcsolatos veszély elsősorban az, hogy egy külső szereplő, más néven támadó, egy hiteles felhasználónak adja ki magát, az ő fiókját használva műveleteket végez a rendszerben. Ilyen támadási szcenáriók (abuse case) lehetnek például:
 
 * CAFF fájlok letöltése
 * CAFF Fájlok törlése
@@ -118,9 +118,9 @@ Ide sorolható az az eset is, hogy egy adott támadó nem egy adott felhasznál�
 
 **Tampering (Hamisítás)**
 
-Hamisításról, akkor beszélünk, ha egy adott támadó a komponensek közti kommunikációt támadja, az adatbázisban valótlan adatot juttat, meglévő adatot illegálisan módosít. 
+Hamisításról akkor beszélünk, ha egy adott támadó a komponensek közti kommunikációt támadja, az adatbázisban valótlan adatot juttat, meglévő adatot illegálisan módosít. 
 
-**Repudiationing (Tevékenységek letagadása)**
+**Repudiation (Tevékenységek letagadása)**
 
 A rendszerünket úgy kell kialakítani, hogy az egyes elvégzett műveletekről egyértelműen be tudjuk azonosítani, hogy ki hajtotta végre azokat. Ennek kiemelt jelentősége van az adminisztrátor szerepkörrel rendelkező felhasználók esetén, mivel a rendszerben tárolt adatokat szabadon módosíthatják és törölhetik, így több kárt tudnak okozni, mint egy belépett felhasználó.
 
@@ -141,13 +141,13 @@ Ezen fajta támadás lényege az, hogy a támadó valahogy eléri, hogy az álta
     
 ## **Szükséges biztonsági funkcionalitások**
 
-A korábbiakban ismertetett támadó modellek és abuse case-ek alapján szükséges meghatároznunk, hogy az elkészülendő rendszerben milyen biztonsági funkcionalitást szükséges majd megvalósítanunk ahhoz, hogy az alkalmazás minél jobban védve legyen az eggyes támadásokal szemben. 
+A korábbiakban ismertetett támadó modellek és abuse case-ek alapján szükséges meghatároznunk, hogy az elkészülendő rendszerben milyen biztonsági funkcionalitást szükséges majd megvalósítanunk ahhoz, hogy az alkalmazás minél jobban védve legyen az egyes támadásokkal szemben. 
     
 Ezen funkcionalitások közül a legelső és talán az egyik legfontosabb az autentikáció kérdése, amit számos módszerrel kivitelezhetünk. Tekintve, hogy a rendszerrel a felhasználók egy mobilalkalmazáson keresztül lépnek kapcsolatba, érdemes lehet az autentikációt jelszóval vagy valamilyen telefonra telepíthető autentikációs szolgáltatást megvalósító alkalmazás segítségével megoldani (pl.: Microsoft Authenticator). Az elkészülendő rendszerünkben az előbbi, jelszavas megoldást fogjuk választani. Az információ szivárgások elkerülése érdekében a jelszavakat hash-elve tároljuk az adatbázisban (hashelés és sózás), továbbá a jelszavakkal kapcsolatban is szabunk meg bizonyos kritériumokat (pl.: jelszó minimális hossza, szükséges karakter típusok). 
 
 Mivel a rendszerben kétféle szerepkör is létezik, ezért szükséges egy szerep alapú autorizációs mechanizmust is implementálnunk. Ezt tokenek segítségével fogjuk megvalósítani, vagyis csak akkor végezhető el egy művelet szerveroldalon, ha a kérés tartalmaz egy érvényes tokent. Ezen token alapján fogjuk meghatározni, hogy a bejelentkezett felhasználónak van-e jogosultsága végrehajtani a kért műveletet.
 
-Ahhoz, hogy megfelelően védekezzünk a letagadások ellen, szükséges minden elvégzett műveletet logolnunk, ennek legfőképp az adminisztrátorok esetén van szerepe, hiszen ők módosíthatnak a legtöbb dolgot a rendszerben.
+Ahhoz, hogy megfelelően védekezzünk a letagadások ellen, szükséges minden elvégzett műveletet loggolnunk, ennek legfőképp az adminisztrátorok esetén van szerepe, hiszen ők módosíthatnak a legtöbb dolgot a rendszerben.
 
 Ezeken kívül biztosítanunk kell azt is, hogy egy autentikált felhasználó, aki jogosultan végez el egy adott műveletet, azzal ne okozhasson kárt a rendszer működésében. Ide tartozik például az, hogy a feltöltendő CAFF fájlok méretét felülről korlátozzuk, nem engedünk bármekkora fájlokat feltölteni, mivel ha egy felhasználó túl nagy fájlt próbál feltölteni, azzal akadályozhatja a szolgáltatás működését, de akár el is fogyaszthatja a rendelkezésre álló memóriát is.
 
@@ -169,27 +169,27 @@ A rendszer összesen 13 interfészt nyújt a felhasználóknak
 **Modify own profile:** Ezen az interfészen keresztül a felhasználók módosíthatják saját személyes adataikat.\
 **Delete own profile:** Ezen az interfészen keresztül a felhasználók törölhetik a saját profiljukat.\
 **Upload CAFF file:** Ezen az interfészen keresztül a felhasználó feltölthet egy CAFF fájlt.\
-**Modify own CAFF file:** Ezen az interfészen keresztül a felhasználók módosíthatják saját feltöltött CAFF fájlaikat.\
+**Modify own CAFF file:** Ezen az interfészen keresztül a felhasználók módosíthatják saját feltöltött CAFF fájljaikat.\
 **Search CAFF file:** Ezen az interfészen keresztül a felhasználók kereshetnek az összes feltöltött CAFF fájlból.\
-**Buy CAFF file:**: Ezen az interfészen keresztül a felhasználók megvásárolhatják bármelyik feltöltött CAFF fájlt.\
-**Download CAFF file:** Ezen az interfészen keresztül a felhasználók megvásárolhatják a már megvásárolt CAFF fájlaikat.\
-**Delete own CAFF file:** Ezen az interfészen keresztül a felhasználók törölhetik a saját CAFF fájlaikat.
+**Buy CAFF file:** Ezen az interfészen keresztül a felhasználók megvásárolhatják bármelyik feltöltött CAFF fájlt.\
+**Download CAFF file:** Ezen az interfészen keresztül a felhasználók megvásárolhatják a már megvásárolt CAFF fájljaikat.\
+**Delete own CAFF file:** Ezen az interfészen keresztül a felhasználók törölhetik a saját CAFF fájljaikat.
 
-A felhasználó hitelesítése és azonosítása a Authentication and Authorization komponens végzi. A felhasználók regisztrálását, belépését, beállítások, illetve a kommentekhez tartozó műveleteket a User manager komponens kezeli. Az adatokat pedig a User Database komponens tárolja. A CAFF fájlok feltöltését, letöltését, a CAFF fájlok közötti keresést a CAFF manager komonens kezeli. A fájlok tárolása a CAFF adatbázisban történik. A CAFF fájlok feldolgozását a CAFF parser komponens végzi.
+A felhasználó hitelesítése és azonosítása a Authentication and Authorization komponens végzi. A felhasználók regisztrálását, belépését, beállítások, illetve a kommentekhez tartozó műveleteket a User manager komponens kezeli. Az adatokat pedig a User Database komponens tárolja. A CAFF fájlok feltöltését, letöltését, a CAFF fájlok közötti keresést a CAFF manager komponens kezeli. A fájlok tárolása a CAFF adatbázisban történik. A CAFF fájlok feldolgozását a CAFF parser komponens végzi.
 
 ## A rendszer viselkedése
 
-A rendszer fontosabb folyamataihoz tartozó működést, szekvencia diagrammok segítségével jelenítettük meg a tervben. Ilyen folyamatok a felhasználó regisztrációja, bejelentkezése, CAFF fájl feltöltése, CAFF fájl címének a módosítása és a CAFF fájl törlése. Az egyes interakciók a visszakereshetőség miatt loggolásra kerülnek a rendszerben.
+A rendszer fontosabb folyamataihoz tartozó működést szekvencia diagramok segítségével jelenítettük meg a tervben. Ilyen folyamatok a felhasználó regisztrációja, bejelentkezése, CAFF fájl feltöltése, CAFF fájl címének a módosítása és a CAFF fájl törlése. Az egyes interakciók a visszakereshetőség miatt loggolásra kerülnek a rendszerben.
 
 ### Felhasználó regisztrációja
 
-A felhasználó a regisztációhoz szükséges adatok (felhasználónév, jelszó) megadásával kezdi meg a regisztrációs folyamatot. A regisztrációs adatokat a UserManagement komponens kapja meg, majd eldönti, hogy létezik-e felhasználó az adott névvel. Ha nem létezik akkor ellenőrzi, hogy a jelszó megfelel-e a password policy szabályainak. Ha igen, sikeres a regisztráció, ha nem akkor sikertelen. Abban az esetben, ha a felhasználó által megadott név már létezik a rendszerben, akkor a regisztráció sikertelen.
+A felhasználó a regisztrációhoz szükséges adatok (felhasználónév, jelszó) megadásával kezdi meg a regisztrációs folyamatot. A regisztrációs adatokat a UserManagement komponens kapja meg, majd eldönti, hogy létezik-e felhasználó az adott névvel. Ha nem létezik akkor ellenőrzi, hogy a jelszó megfelel-e a password policy szabályainak. Ha igen, sikeres a regisztráció, ha nem akkor sikertelen. Abban az esetben, ha a felhasználó által megadott név már létezik a rendszerben, akkor a regisztráció sikertelen.
 
 [![registration](https://user-images.githubusercontent.com/61682207/194725397-68ef78b6-d2df-46e6-82a2-6cb26e2eef7e.PNG)](https://user-images.githubusercontent.com/61682207/194725397-68ef78b6-d2df-46e6-82a2-6cb26e2eef7e.PNG)
 
 ### Felhasználó bejelentkezése
 
-A felhasználó megadja a bejelentkezéshez szükséges adatokat. Az adatok a UserManagement komponenshez kerülnek, ahol a rendszer feldolgozza az adatokat és eldönti, hogy a felhasználó regisztrálva van-e. Ha a megadott adatok hozzárendelhetők egy felhasználóhoz a rendszerben, akkor a felhasználó bejelnetkeztetése megtörténik. Ha a felhasználó nem létezik a rendszerben, vagy rossz felhasználónév, jelszó párost ad meg, akkor a bejelentkezés sikertelen.
+A felhasználó megadja a bejelentkezéshez szükséges adatokat. Az adatok a UserManagement komponenshez kerülnek, ahol a rendszer feldolgozza az adatokat és eldönti, hogy a felhasználó regisztrálva van-e. Ha a megadott adatok hozzárendelhetők egy felhasználóhoz a rendszerben, akkor a felhasználó bejelentkeztetése megtörténik. Ha a felhasználó nem létezik a rendszerben, vagy rossz felhasználónév, jelszó párost ad meg, akkor a bejelentkezés sikertelen.
 
 [![login](https://user-images.githubusercontent.com/61682207/194725564-a86a6952-1a92-47a9-88dc-0d0e7c1dfba1.PNG)](https://user-images.githubusercontent.com/61682207/194725564-a86a6952-1a92-47a9-88dc-0d0e7c1dfba1.PNG)
 
@@ -213,7 +213,7 @@ A CAFF fájl törlését a CAFFManager komponens végzi. A CAFFManager komponens
 
 ### Komment módosítása
 
-A komment módosítása folyamatnál a CAFFManager komponens először megvizsgáltatja a UserManager segítségével, hogy az adott felhasználónak, van-e joga ahhoz, hogy módosítsa a fájlt. Ha a felhasználó módosíthatja, akkor, a fájl megjegyzése módosul és vissza mentésre kerül az adatbázisba. Ha a felhasználónak nincs joga módosítani a megjegyzést, akkor a folyamat hibás.
+A komment módosítása folyamatnál a CAFFManager komponens először megvizsgáltatja a UserManager segítségével, hogy az adott felhasználónak, van-e joga ahhoz, hogy módosítsa a fájlt. Ha a felhasználó módosíthatja, akkor, a fájl megjegyzése módosul és visszamentésre kerül az adatbázisba. Ha a felhasználónak nincs joga módosítani a megjegyzést, akkor a folyamat hibás.
 
 [![modify_comment](https://user-images.githubusercontent.com/61682207/194725801-aec3c82e-64f3-4c5c-a8c2-6c58ef4ccda2.PNG)](https://user-images.githubusercontent.com/61682207/194725801-aec3c82e-64f3-4c5c-a8c2-6c58ef4ccda2.PNG)
 
