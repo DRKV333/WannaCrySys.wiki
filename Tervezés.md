@@ -225,12 +225,12 @@ Keretrendszertől függetlenül a projekt minden részére alkalmazható a manu�
 
 ## A natív modul tesztelése
 
-A C++ nyelven írt kód ellenőrzésére automatikus statikus analízis eszközöket használunk. (pl: SonarLint, CppCheck) Ezek futtatása a fejlesztési folyamat részeként történik, közvetlenül a fejlesztőeszközbe integráltan. Gyakori memória kezelési hibák detektálásának céljából a fordító beépített address sanitizer funkcióját alkalmazzuk. Mélyrehatóbb elemzés fuzzer eszköz alkalmazásával történik.
+A C++ nyelven írt kód ellenőrzésére automatikus statikus analízis eszközöket használunk. (pl: SonarLint, CppCheck) Ezek futtatása a fejlesztési folyamat részeként történik, közvetlenül a fejlesztőeszközbe integráltan. Gyakori memória kezelési hibák detektálásának céljából a fordító beépített address sanitizer funkcióját alkalmazzuk. Mélyrehatóbb elemzés fuzzer eszköz alkalmazásával történik. A modul fejlesztésekor a MISRA C++ 2008 coding standard ajánlásait fogjuk követni. (Ezek nagy részét a SonarLint képes ellenőrizni.)
 
 ## Az ASP.NET szerver tesztelése
 
-A C# kódot automatikus statikus analízisnek vetjük alá, a fejlesztőeszközbe integrált eszközök segítségével. (pl: SonarLint) A funkcionális követelmények teljesülését unit tesztek készítésével ellenőrizzük.
+A C# kódot automatikus statikus analízisnek vetjük alá, a fejlesztőeszközbe integrált eszközök segítségével. (pl: SonarLint) A funkcionális követelmények teljesülését unit tesztek készítésével ellenőrizzük. Fejleszteskor a Microsoft által is alkalmazott, a .NET dokumentációban leírt C# Coding Convention ajanlásait fogjuk követni. (Ezek betartásában segítenek a SonarLint szabályai, valamint a fordító beépített analizátorai.) 
 
 ## A Flutter mobil kliens tesztelése
 
-A Dart kódon automatikus statikus analízist végzünk, a Dart SDK beépített linter funkcióinak felhasználásával. A funkcionális követelmények teljesülését manuális, informális end-to-end tesztelés által ellenőrizzük.
+A Dart kódon automatikus statikus analízist végzünk, a Dart SDK beépített linter funkcióinak felhasználásával. A funkcionális követelmények teljesülését manuális, informális end-to-end tesztelés által ellenőrizzük. A fejlesztés közben az Effective Dart ajanlásait fogjuk követni, melyeket az SDK linter szabályai ellenőriznek.
