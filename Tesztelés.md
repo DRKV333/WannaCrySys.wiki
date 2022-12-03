@@ -5,17 +5,19 @@ A backend szolgáltatás teszteléséhez számos eszközt használtunk. A backen
 ### Integrációs tesztek
 A backend szolgáltatás automatizált teszteléséhez integrációs teszteket készítettünk. Az integrációs tesztek futtatásához egy teszt felhasználó kerül felvételre az adatbázisba, amelyen a tesztelés egyes műveletei végrehajtódnak. A tesztek készítése során számos hiba előkerült a backend szolgáltatásban, melyek azonnal javításra kerültek. A tesztek futtatását követően az alábbi képen látható végeredményt láthatjuk:
 
-![IntegraciosTesztek](https://raw.githubusercontent.com/DRKV333/WannaCrySys/master/doc/test-backend-integration-tests.png)
+![Integration Tests](https://raw.githubusercontent.com/DRKV333/WannaCrySys/master/doc/integration-tests.png)
 
 ### Swagger
 A fájl kezelésével kapcsolatos műveletek tesztelését a backend által generált swagger leíró segítségével teszteltük manuálisan. A tesztelés során több eshetőséget is kipróbáltunk, a tetszőleges fájlműveletek sorrendjeinek felcserélésével.
 
 ### SonarQube
 A biztonság és a kódminőség teszteléséhez SonarQube statikus analízis eszközt használtuk. A SonarQube első futtatását követően az alábbi eredményt adta:
-![SonarBeforeFix](https://raw.githubusercontent.com/DRKV333/WannaCrySys/master/doc/test-backend-sonar-qube-before-fix.png)
+
+![Sonar Analysis Before Fix](https://raw.githubusercontent.com/DRKV333/WannaCrySys/master/doc/sonar-before-fix.png)
 
 A SonarQube által jelzett 2 biztonsági hibát kijavítottuk, majd ezt követően néhány major halmazba tartozó fontosabb code-smell is javításra került. Ezt követően a következő kimenetet kaptuk a SonarQube újrafuttatásával:
-![SonarAfterFix](https://raw.githubusercontent.com/DRKV333/WannaCrySys/master/doc/test-backend-sonar-qube-after-fix.png)
+
+![Sonar Analysis After Fix](https://raw.githubusercontent.com/DRKV333/WannaCrySys/master/doc/sonar-after-fix.png)
 
 A SonarQube lefuttatása után látható, hogy az analízis jelez még code-smell hibákat, azonban ezek főként fals pozitívak vagy biztonság és működés szempontjából egyáltalán nem relevánsak.
 
