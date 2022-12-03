@@ -1,6 +1,13 @@
 ## Docker
 A backend szolgáltatás teljes beüzemeléséhez készítettünk egy docker-compose fájlt, amely segítségével a frontenden dolgozóknak nem kell beüzemelnie a teljes backend szolgáltatást lokálisan. A backend szolgáltatás docker-compose fájl segítségével, egy parancs kiadásával könnyen deployolható, ami rendkívül leegyszerűsítette a frontenden dolgozó fejlesztők számára a backend szolgáltatás telepítését. Az asp.net alkalmazás dockerizálásához szükség volt egy Dockerfile elkészítéséhez, amiben azt definiáltuk, hogy a teljes alkalmazás build folyamatát, hogy kell elvégezni. Miután az alkalmazás lefordult, ezt követően az alkalmazást fel kell másolni a konténerbe, majd engedélyezni a megfelelő (HTTPS) port-ot, hogy az alkalmazást használni lehessen, a megfelelő url-en.
 
+Mielőtt létrehoznánk a konténereket szükség van még a lokális gépen a <strong>dotnet</strong> telepítésére. Ezt követően a HTTPS használatához szükség van egy cert generálásához. Ezt a folyamatot Windows-os környezetben végeztük el a következő parancsok kiadásával:
+- <strong>dotnet dev-certs https -ep $env:USERPROFILE\.aspnet\https\CaffShop.pfx -p password</strong> (Cert létrehozása)
+- <strong>dotnet dev-certs https --trust</strong> (Cert konfigurálása)
+- <strong>dotnet user-secrets -p CaffShop.Server\CaffShop.Server.csproj set "Kestrel:Certificates:Development:Password" "password"</strong> (Application secret konfigurálása)
+
+Ezt követően el lehet indítani a konténereket.
+
 Az docker folyamat build és deploy szakasza összevonható egy parancsá, ami így néz ki: <strong>docker-compose up --build</strong>. A https protokoll engedélyezéséhez kevés módosítást kellett végrehajtani a backenden, valamint a Dockerfile-ban. Az alábbi ábrán a docker-compose build folyamatának 
 kimenete látható:
 
