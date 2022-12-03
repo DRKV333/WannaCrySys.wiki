@@ -1,4 +1,3 @@
-# Tesztelés
 ## Backend
 A backend szolgáltatás teszteléséhez számos eszközt használtunk. A backend által generált swagger leíró segítségével manuálísan teszteltük a végpontok elvárt viselkedését. Emellett integrációs teszteket készítettünk amivel az alapvető elvárt viselkedéseket teszteltük automatizált tesztek segítségével. Végül pedig statikus ellenőrző eszközt használtunk a kódminőség és esetleges biztonsági kockázatok felméréséhez.
 
