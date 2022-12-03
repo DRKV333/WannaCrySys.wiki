@@ -12,12 +12,11 @@ A fájl kezelésével kapcsolatos műveletek tesztelését a backend által gene
 
 ### SonarQube
 A biztonság és a kódminőség teszteléséhez SonarQube statikus analízis eszközt használtuk. A SonarQube első futtatását követően az alábbi eredményt adta:
-
 ![Sonar Analysis Before Fix](https://raw.githubusercontent.com/DRKV333/WannaCrySys/master/doc/sonar-before-fix.png)
 
 A SonarQube által jelzett 2 biztonsági hibát kijavítottuk, majd ezt követően néhány major halmazba tartozó fontosabb code-smell is javításra került. Ezt követően a következő kimenetet kaptuk a SonarQube újrafuttatásával:
 
-![Sonar Analysis After Fix](https://raw.githubusercontent.com/DRKV333/WannaCrySys/master/doc/sonar-after-fix.png)
+![SonarAfterFix](https://user-images.githubusercontent.com/61682207/205459550-f66fcde4-36dd-4636-ad7e-f7a3b2f9b931.PNG)
 
 A SonarQube lefuttatása után látható, hogy az analízis jelez még code-smell hibákat, azonban ezek főként fals pozitívak vagy biztonság és működés szempontjából egyáltalán nem relevánsak.
 
