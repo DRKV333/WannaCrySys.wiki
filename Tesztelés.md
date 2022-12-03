@@ -17,6 +17,8 @@ A biztonság és a kódminőség teszteléséhez SonarQube statikus analízis es
 A SonarQube által jelzett 2 biztonsági hibát kijavítottuk, majd ezt követően néhány major halmazba tartozó fontosabb code-smell is javításra került. Ezt követően a következő kimenetet kaptuk a SonarQube újrafuttatásával:
 ![SonarAfterFix](https://raw.githubusercontent.com/DRKV333/WannaCrySys/master/doc/test-backend-sonar-qube-after-fix.png)
 
+A SonarQube lefuttatása után látható, hogy az analízis jelez még code-smell hibákat, azonban ezek főként fals pozitívak vagy biztonság és működés szempontjából egyáltalán nem relevánsak.
+
 ## Frontend
 A frontend alkalmazás esetében a [Tervezés](https://github.com/DRKV333/WannaCrySys/wiki/Tervezés) részben leírtak alapján automatikus statikus analízist végeztünk a Dart SDK beépített linter funkcióinak felhasználásval.
 
