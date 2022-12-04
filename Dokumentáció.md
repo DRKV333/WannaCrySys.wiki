@@ -1,6 +1,6 @@
 Az elkészült rendszer architekturális felépítése az alábbi ábrán látható. A CaffParser aztért nincs feltűntetve, mivel azt a backend, pontosabban a BLL réteg használja, mint külső könyvtárat.
 
-![Rendszer felépítése](https://raw.githubusercontent.com/DRKV333/WannaCrySys/master/doc/system-architecture.png)
+<img alt="Rendszer felépítése" src="https://raw.githubusercontent.com/DRKV333/WannaCrySys/master/doc/system-architecture.png" width="50%">
 
 ## **Szerveroldali alkalmazás**
 
