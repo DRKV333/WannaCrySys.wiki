@@ -35,6 +35,8 @@ Az alábbi képen látható az adatbázisunk felépítése, melyben megtalálhat
 
 Az alkalmazás a feltöltött `.caff` kiterjesztésű fájlokból előállít egy képet (`.png`) a korábban készített `CaffParser` segítségével. Az integráció úgy történik, hogy a parser kódjából fordítás után előállítunk egy _DLL_-t, amire a backend hivatkozik, mint külső könyvtár. A használathoz a szerveroldali kódban is definiálásra került a parser által publikált két függvény (`libcaff_makePreview`, `libcaff_getLastError`), amit `DllImport` annotációval ellátva áthívhatunk a nem menedzselt kódba, ha a buildelt _libcaff.dll_ rendelkezésre áll. A `libcaff_makePreview` függvényt meghívva állítjuk elő a képeket, melynek paraméterként a feltöltött fájl és az előállított kép útvonalát adjuk át. Amennyiben az előállítás nem sikerül (korábbi függvény _false_ eredményt ad vissza) az utolsó hibaüzenetet a `libcaff_getLastError` függvény hívásával kérhetjük le.
 
+A parser-ról bővebb információ annak az oldalán érhető el [itt](https://github.com/DRKV333/WannaCrySys/tree/master/libcaff).
+
 ### **Logolás**
 
 A logolás megvalósítására a [WatchDog](https://www.nuget.org/packages/WatchDog.NET/1.2.0) nuget package-et alkalmaztuk. Ennek használatával logolunk minden beérkezett kérést a kérés tartalmával és a visszaküldött válasszal együtt. Az eszköz elérhető a `szerver elérési útvonala + /warchdog` oldalon, ahova be kell jelentekezni. Ide az admin jogosultságú felhasználónk (_CaffAdmin_) felhasználói adataival léphetünk be. Ez a megoldás a létrejött adatbázisba logol, egy adott log pedig egy hétig elérhető, mielőtt törlésre kerül. Az eszköz használatának nagy előnye, hogy a logok rendszerezetten tárolva vannak és könnyű közöttük keresni. Az alábbi kép a logger felületét mutatja:
