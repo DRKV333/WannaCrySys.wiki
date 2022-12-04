@@ -23,7 +23,7 @@ A publikált végpontok swagger dokumentációja az alábbi képen látható:
 
 ### **Adatbázis**
 
-Ahogy már fentebb említésre került, _CodeFirst_ megközelítést alkalmazunk, emiatt a _DAL_-ban készítettük el entitásainkat, melyek szükségesek az adatbázis séma felépítéséhez. A definiált entitásokat felhasználva egy _CaffShopDbContext_ osztályban konfiguráltuk az egyes entitások közti viszonyokat és megkötéseiket. Ez az osztály, és a benne található DbSet példányok megvalósítják az úgynevezett _repository_ mintát. A minta gyakorlatilag távoli objektumok proxy-zását, esetleges cache-elését valósítja meg a CRUD műveletek elérhetővé tételével. Egy DbContext példányt használva mi magunk valósítjuk meg a _Unit of work_ mintát, a példány létrejötte és az egyes _SaveChanges_ hívások között egy egységnyi munka történik. Az említett DbContext példányokat a _BLL_ réteg beli manager-ek injektálják konstruktoraikban, ezek segítségével érjük el az adatbázist, _LINQ_ lekérdezések használatával.
+Ahogy már fentebb említésre került, `CodeFirst` megközelítést alkalmazunk, emiatt a _DAL_-ban készítettük el entitásainkat, melyek szükségesek az adatbázis séma felépítéséhez. A definiált entitásokat felhasználva egy _CaffShopDbContext_ osztályban konfiguráltuk az egyes entitások közti viszonyokat és megkötéseiket. Ez az osztály, és a benne található DbSet példányok megvalósítják az úgynevezett `repository mintát`. A minta gyakorlatilag távoli objektumok proxy-zását, esetleges cache-elését valósítja meg a CRUD műveletek elérhetővé tételével. Egy DbContext példányt használva mi magunk valósítjuk meg a `Unit of work` mintát, a példány létrejötte és az egyes `SaveChanges` hívások között egy egységnyi munka történik. Az említett DbContext példányokat a _BLL_ réteg beli manager-ek injektálják konstruktoraikban, ezek segítségével érjük el az adatbázist, `LINQ` lekérdezések használatával.
 
 Ennek a megközelítésnek előnye, hogy könnyen követhetők a séma változásai a kiadott migrációkon keresztül. Továbbá úgy állítottuk be az alkalmazást, hogy induláskor (ha az SQLServer elérhető a konfigurált útvonalon) publikálja az adatbázist, vagy ha létezik, akkor frissítse a legújabb migrációval. Valamint, ezzel a publikálási mechanizmussal oldottuk meg azt is, hogy minden egyes indítást követően, ha az adatbázisban nem léteznek, akkor seed-eljük a szükséges szerepköröket (_Administrator_, _User_) és az admin felhasználót (_CaffAdmin_).
 
@@ -33,7 +33,7 @@ Az alábbi képen látható az adatbázisunk felépítése, melyben megtalálhat
 
 ### **CaffParser integráció**
 
-Az alkalmazás a feltöltött _.caff_ kiterjesztésű fájlokból előállít egy képet (_.png_) a korábban készített *CaffParser* segítségével. Az integráció úgy történik, hogy a parser kódjából fordítás után előállítunk egy _DLL_-t, amire a backend hivatkozik, mint külső könyvtár. A használathoz a szerveroldali kódban is definiálásra került a parser által publikált két függvény (`libcaff_makePreview`, `libcaff_getLastError`), amit `DllImport` annotációval ellátva áthívhatunk a nem menedzselt kódba, ha a buildelt _libcaff.dll_ rendelkezésre áll. A `libcaff_makePreview` függvényt meghívva állítjuk elő a képeket, melynek paraméterként a feltöltött fájl és az előállított kép útvonalát adjuk át. Amennyiben az előállítás nem sikerül (korábbi függvény _false_ eredményt ad vissza) az utolsó hibaüzenetet a `libcaff_getLastError` függvény hívásával kérhetjük le.
+Az alkalmazás a feltöltött `.caff` kiterjesztésű fájlokból előállít egy képet (`.png`) a korábban készített `CaffParser` segítségével. Az integráció úgy történik, hogy a parser kódjából fordítás után előállítunk egy _DLL_-t, amire a backend hivatkozik, mint külső könyvtár. A használathoz a szerveroldali kódban is definiálásra került a parser által publikált két függvény (`libcaff_makePreview`, `libcaff_getLastError`), amit `DllImport` annotációval ellátva áthívhatunk a nem menedzselt kódba, ha a buildelt _libcaff.dll_ rendelkezésre áll. A `libcaff_makePreview` függvényt meghívva állítjuk elő a képeket, melynek paraméterként a feltöltött fájl és az előállított kép útvonalát adjuk át. Amennyiben az előállítás nem sikerül (korábbi függvény _false_ eredményt ad vissza) az utolsó hibaüzenetet a `libcaff_getLastError` függvény hívásával kérhetjük le.
 
 ### **Logolás**
 
@@ -71,7 +71,7 @@ Az alkalmazás elkészítése során kiemelten figyeltünk a biztonsági kérdé
   * Jelszó: minimum 8 karakter
   * Felhasználó neve: 8 - 32 karakter lehet
   * Comment tartalma: 1 - 256 karakter lehet
-* A feltöltött fájlok is validálásra kerülnek, először itt a szerveroldalon, majd a _CaffParser_ által is, mely főleg a fájl tartalmára fókuszál, míg a szerveroldali validáció az alábbiakat ellenőrzi:
+* A feltöltött fájlok is validálásra kerülnek, először itt a szerveroldalon, majd a `CaffParser` által is, mely főleg a fájl tartalmára fókuszál, míg a szerveroldali validáció az alábbiakat ellenőrzi:
   * A fájl létezik és van tartalma
   * Kiterjesztése `.caff`
   * A fájl mérete nbem haladja meg a 32MB-ot
