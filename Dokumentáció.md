@@ -120,26 +120,26 @@ A bejelentkezés felhasználónév-jelszó párossal történik. A beviteli mez�
 
 Az *I don't have an account* gombra nyomva a felhasználó a regisztrációs felületre kerül. Itt meg kell adnia a felhasználónevét, a nevét, illetve a jelszavát. A felhasználó ezen adatok közül a későbbiekben csak az utóbbi kettő módosítható. A *Register* gombra nyomva, sikeres validációt és regisztrációt követően a bejelentkezési felület jelenik meg, ahol a megadott adataival el tudja végezni az autentikációt.
 
-![Autentikációs felület](https://raw.githubusercontent.com/DRKV333/WannaCrySys/master/doc/frontend-auth-screen.png)
+<img alt="Autentikációs felület" src="https://raw.githubusercontent.com/DRKV333/WannaCrySys/master/doc/frontend-auth-screen.png" width="40%">
 
 #### **Főoldal**
 Az autentikációt követően a felhasználó a főoldalra kerül. Itt találja az eddig feltöltött CAFF fájlokat, amikre tud szűrni is.
 
-![Főoldal](https://raw.githubusercontent.com/DRKV333/WannaCrySys/master/doc/frontend-home-screen.png)
+<img alt="Főoldal" src="https://raw.githubusercontent.com/DRKV333/WannaCrySys/master/doc/frontend-home-screen.png" width="40%">
 
 A felhasználó az oldal bal felső sarkában található profil ikonnal a profilja oldalára, a jobb felső sarokban lévő kilépés ikonnal pedig a bejelentkező felületre tud navigálni, a jobb alsó sarokban található úgynevezett `FloatingActionButton` megnyomásával pedig egy új CAFF fájl feltöltésére szolgáló felület hívható elő.
 
 #### **CAFF fájl oldala**
 A főoldalról egy tetszőleges CAFF kiválasztását követően annak részletes oldalára kerül a felhasználó. Itt láthatja, mikor és ki töltötte fel a fájlt, illetve hányan vették meg eddig. A felhasználónak lehetősége van letölteni a képet, miután megvette azt. Letöltést követően az alkalmazás értesíti `Toast` formájában a felhasználót a fájl elérési útvonaláról. Kommentelésre is van lehetőség. Az admin felhasználók tudják mások kommentjét és feltöltött CAFF-ját is módosítani, nem csak a sajátjukat.
 
-![CAFF oldal](https://raw.githubusercontent.com/DRKV333/WannaCrySys/master/doc/frontend-caff-screen.png)
+<img alt="CAFF oldal" src="https://raw.githubusercontent.com/DRKV333/WannaCrySys/master/doc/frontend-caff-screen.png" width="60%">
 
 #### **Profil oldal**
 A felhasználónak ezen az oldalon van lehetősége az adatait módosítani. Sikeres módosítást követően a megjelenített adatok automatikusan lefrissülnek.
 
-![Profil oldal](https://raw.githubusercontent.com/DRKV333/WannaCrySys/master/doc/frontend-profile-screen.png)
+<img alt="Profil oldal" src="https://raw.githubusercontent.com/DRKV333/WannaCrySys/master/doc/frontend-profile-screen.png" width="40%">
 
 #### **Új CAFF feltöltése**
 Új CAFF fájl feltöltésekor meg kell adni a feltöltendő kép címét, illetve magát a fájlt kiválasztani. Ehhez az alkalmazásnak szüksége van a fájlokhoz való hozzáférés engedélyezésére. Ha nem `.caff` kiterjesztésű fájlt választunk, akkor ezt az alkalmazás egy képernyőn megjelenő hibaüzenettel jelzi a felhasználó számára. Az *Upload* gomb megnyomását követően a program ellenőrzi, hogy a cím mező tartalma megfelel-e a policy-nak és hogy biztosan lett-e kép kiválasztva.
 
-![Új CAFF feltöltésének felülete](https://raw.githubusercontent.com/DRKV333/WannaCrySys/master/doc/frontend-add-new-caff-screen.png)
+<img alt="Új CAFF feltöltésének felülete" src="https://raw.githubusercontent.com/DRKV333/WannaCrySys/master/doc/frontend-add-new-caff-screen.png" width="40%">
