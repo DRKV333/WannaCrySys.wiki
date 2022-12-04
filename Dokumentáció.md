@@ -12,7 +12,7 @@ A szerveroldali alkalmazás ASP.NET Core (.NET 6) alapokon készült el, a klien
 
 -   **Business Logic Layer**: Ebben a rétegben foglal helyet az alkalmazást működtető logika. Alapvető feladata a kérések kiszolgálása, a beérkezett adatok esetleges további validációja.
 
--   **Data Access Layer**: Általánosan elmondható, hogy az adatok eléréséért felelős, azonban az alkalmazás készítése során _CodeFirst_ megközelítést alkalmaztunk, így ez a réteg több felelősséggel is rendelkezik. (lentebb részletezve)
+-   **Data Access Layer**: Általánosan elmondható, hogy az adatok eléréséért felelős, azonban az alkalmazás készítése során `CodeFirst` megközelítést alkalmaztunk, így ez a réteg több felelősséggel is rendelkezik. (lentebb részletezve)
 
 -   **Shared Layer**: Modelleket, szolgáltatásokat nyújt más rétegek számára. Alapvetően ide kerül minden, amit több réteg is hasznosíthat, ezzel elkerülendő a felesleges duplikációt a kódban és csökkentve a hibalehetőségeket.
 
