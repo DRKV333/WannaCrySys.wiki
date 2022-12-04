@@ -19,6 +19,10 @@ A SonarQube által jelzett 2 biztonsági hibát kijavítottuk, majd ezt követő
 
 A SonarQube lefuttatása után látható, hogy az analízis jelez még code-smell hibákat, azonban ezek főként fals pozitívak vagy biztonság és működés szempontjából egyáltalán nem relevánsak.
 
+### Natív komponens
+
+A natív caff parser komponenst SonarLint, Cppcheck és AFLplusplus eszközökkel, valamint az elérhető C/C++ fordítók beépített hibadetektáló funkcióival teszteltük. Erről további információk [itt](https://github.com/DRKV333/WannaCrySys/blob/52a2397cd6c659a1b107adaf460e215531da0573/libcaff/README.md#tesztel%C3%A9s) láthatók.
+
 ## Frontend
 A frontend alkalmazás esetében a [Tervezés](https://github.com/DRKV333/WannaCrySys/wiki/Tervezés) részben leírtak alapján automatikus statikus analízist végeztünk a Dart SDK beépített linter funkcióinak felhasználásval.
 
