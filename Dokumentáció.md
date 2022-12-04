@@ -62,10 +62,10 @@ Az alkalmazás elkészítése során kiemelten figyeltünk a biztonsági kérdé
 * Az általunk meghatározott jelszó policy az alábbiakat definiálja:
   * Minimum 8 karakter hosszúnak kell lennie.
   * Tartalmaznia kell minimum egyet a következőkből: szám, kisbetű, nagybetű, alfanumerikus karakter.
-* Az alkalmazás több szerepkört kezel, a funkciókat ezek szerint tudjuk hókorlátozni.
+* Az alkalmazás több szerepkört kezel, a funkciókat ezek szerint tudjuk korlátozni.
 * Csak olyan kéréseket fogadunk, melyek tartalmaznak egy, a szerver által korábban készített érvényes tokent (JWT), melynek érvényességi ideje korlátozott. (kivéve login és regisztráció)
-* A szerver számára küldött bemeneti modelleket validáljuk, ezt többféle módon teszsük meg:
-  * Automatikus modellvalidálással: Ha egy végpont összetett típust kap bemenő paraméterként, akkor egy egyszerű validációt végzünk a beérkezett modellre a Data Transfer Object-ek (DTO) mezőire helyezett annotációk segítségével, mely szabályokkal egyszerű követelményeket támasztunk a moddellel szemben (kötelező mező, minimum hossz, ..stb). Ha ezen szabályok közül egy nem teljesül, akkor 422-es hibával térünk vissza.
+* A szerver számára küldött bemeneti modelleket validáljuk, ezt többféle módon tesszük meg:
+  * Automatikus modellvalidálással: Ha egy végpont összetett típust kap bemenő paraméterként, akkor egy egyszerű validációt végzünk a beérkezett modellre a Data Transfer Object-ek (DTO) mezőire helyezett annotációk segítségével, mely szabályokkal egyszerű követelményeket támasztunk a modellel szemben (kötelező mező, minimum hossz, ..stb). Ha ezen szabályok közül egy nem teljesül, akkor 422-es hibával térünk vissza.
   * Üzleti logika validálása: Ide azon validációkat értjük, melyek az alkalmazás logikáján alapulnak (pl.: Egy caff fájl csak akkor letölthető, ha a belépett user megvette a caff-ot, admin szerepkörben van, vagy ő maga töltötte fel. Csak létező caff-ot lehet lekérdezni. ..stb), ezeket nagyrészt a _BLL_-ben kerülnek validálásra.
 * Minden lehetséges szöveges mezőre szabályokat alakítottunk ki a szöveg hosszát illetően, ezek:
   * Caff címe: 8 - 128 karakter lehet
@@ -76,8 +76,8 @@ Az alkalmazás elkészítése során kiemelten figyeltünk a biztonsági kérdé
 * A feltöltött fájlok is validálásra kerülnek, először itt a szerveroldalon, majd a `CaffParser` által is, mely főleg a fájl tartalmára fókuszál, míg a szerveroldali validáció az alábbiakat ellenőrzi:
   * A fájl létezik és van tartalma
   * Kiterjesztése `.caff`
-  * A fájl mérete nbem haladja meg a 32MB-ot
-  * Továbbá biztonsági szembontból, azon végpontok, melyek a fájlokat fogadják, csak olyan kéréseket engednek tovább, melyben a kérés törzse (body) nem nagyobb 64MB-nál
+  * A fájl mérete nem haladja meg a 32MB-ot
+  * Továbbá biztonsági szempontból, azon végpontok, melyek a fájlokat fogadják, csak olyan kéréseket engednek tovább, melyben a kérés törzse (body) nem nagyobb 64MB-nál
 
 ### **Docker**
 A backend szolgáltatás teljes beüzemeléséhez készítettünk egy docker-compose fájlt, amely segítségével a frontenden dolgozóknak nem kell beüzemelnie a teljes backend szolgáltatást lokálisan. A backend szolgáltatás docker-compose fájl segítségével, egy parancs kiadásával könnyen deployolható, ami rendkívül leegyszerűsítette a frontenden dolgozó fejlesztők számára a backend szolgáltatás telepítését. Az asp.net alkalmazás dockerizálásához szükség volt egy Dockerfile elkészítéséhez, amiben azt definiáltuk, hogy a teljes alkalmazás build folyamatát, hogy kell elvégezni. Miután az alkalmazás lefordult, ezt követően az alkalmazást fel kell másolni a konténerbe, majd engedélyezni a megfelelő (HTTPS) port-ot, hogy az alkalmazást használni lehessen, a megfelelő url-en.
